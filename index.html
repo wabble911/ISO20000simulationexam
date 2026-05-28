@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>APMG ISO/IEC 20000 Auditor — 完整題庫（官方樣本 40 題 + 模擬 200 題）</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+TC:wght@300;400;500;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0c0e13;--bg2:#12141d;--bg3:#181b27;--bg4:#1f2233;
+  --border:#252a3e;--border2:#333b58;
+  --text:#dce0f0;--text2:#8590b0;--text3:#4d567a;
+  --accent:#4a8cf0;--accent2:#76aeff;--accent-bg:rgba(74,140,240,.11);
+  --green:#30d08a;--green-bg:rgba(48,208,138,.09);
+  --red:#f06060;--red-bg:rgba(240,96,96,.09);
+  --amber:#f5b830;--amber-bg:rgba(245,184,48,.08);
+  --gold:#e8a020;--gold-bg:rgba(232,160,32,.1);
+  --teal:#26c8b4;--purple:#9e80f5;--coral:#f07080;
+  --r:7px;--rl:11px;
+  --font:'Noto Sans TC',sans-serif;--mono:'IBM Plex Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.72}
+
+/* ── Layout ── */
+.wrap{display:flex;min-height:100vh}
+.sidebar{width:270px;flex-shrink:0;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow:hidden}
+.main{flex:1;min-width:0;padding:2rem 2.5rem;max-width:920px}
+@media(max-width:768px){.sidebar{display:none}.main{padding:1rem 1.25rem}}
+
+/* ── Sidebar ── */
+.sb-head{padding:1.25rem 1.25rem .9rem;border-bottom:1px solid var(--border)}
+.logo{font-family:var(--mono);font-size:10px;font-weight:600;color:var(--accent);letter-spacing:.18em;text-transform:uppercase;margin-bottom:5px}
+.sb-title{font-size:13px;font-weight:500;color:var(--text);line-height:1.4}
+.sb-sub{font-size:11px;color:var(--text3);margin-top:2px}
+
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:.9rem 1.25rem;border-bottom:1px solid var(--border)}
+.sc{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:.55rem .7rem}
+.sv{font-family:var(--mono);font-size:20px;font-weight:600;line-height:1;margin-bottom:3px}
+.sl{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.05em}
+.sv.a{color:var(--accent)}.sv.g{color:var(--green)}.sv.m{color:var(--amber)}
+
+.prow{padding:.7rem 1.25rem;border-bottom:1px solid var(--border)}
+.plbl{display:flex;justify-content:space-between;font-size:10px;color:var(--text3);margin-bottom:5px}
+.pbar{height:3px;background:var(--bg4);border-radius:2px;overflow:hidden}
+.pfill{height:100%;background:linear-gradient(90deg,var(--accent),var(--teal));border-radius:2px;transition:width .4s ease;width:0%}
+
+.nav{flex:1;overflow-y:auto;padding:.6rem 0}
+.nav::-webkit-scrollbar{width:3px}
+.nav::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+.ng{font-family:var(--mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--text3);padding:.6rem 1.25rem .3rem}
+.ni{display:flex;align-items:center;gap:7px;padding:.4rem 1.25rem;cursor:pointer;font-size:12px;color:var(--text2);transition:background .12s}
+.ni:hover{background:var(--bg3);color:var(--text)}
+.ni.act{background:var(--accent-bg);color:var(--accent2)}
+.nd{width:5px;height:5px;border-radius:50%;flex-shrink:0;background:var(--border2)}
+.ni.act .nd{background:var(--accent)}
+.nc{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--text3)}
+
+.sbc{padding:.9rem 1.25rem;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:6px}
+button{font-family:var(--font);cursor:pointer;transition:all .15s}
+.btn{display:flex;align-items:center;justify-content:center;gap:5px;padding:.45rem .75rem;border-radius:var(--r);border:1px solid var(--border2);background:transparent;color:var(--text2);font-size:12px}
+.btn:hover{background:var(--bg3);color:var(--text)}
+.btn-p{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:500}
+.btn-p:hover{background:var(--accent2);color:#0c0e13}
+.btn-gold{background:var(--gold);color:#0c0e13;border-color:var(--gold);font-weight:500}
+.btn-gold:hover{background:#d49018;border-color:#d49018}
+.btn-d{border-color:var(--red);color:var(--red)}
+.btn-d:hover{background:var(--red-bg)}
+
+/* ── Page header ── */
+.ph{margin-bottom:1.75rem}
+.ptag{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:7px}
+.ptitle{font-size:23px;font-weight:600;letter-spacing:-.02em;margin-bottom:5px}
+.pdesc{font-size:13px;color:var(--text2);line-height:1.65}
+
+/* ── Notice box ── */
+.notice{background:var(--gold-bg);border:1px solid rgba(232,160,32,.3);border-left:3px solid var(--gold);border-radius:var(--r);padding:.75rem 1rem;margin-bottom:1.25rem;font-size:13px;color:var(--text2);line-height:1.6}
+.notice strong{color:var(--gold)}
+
+/* ── Filters ── */
+.fbar{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:1.25rem;align-items:center}
+.flbl{font-size:11px;color:var(--text3);font-family:var(--mono)}
+select{background:var(--bg3);border:1px solid var(--border);color:var(--text);font-family:var(--font);font-size:12px;padding:.38rem .7rem;border-radius:var(--r);cursor:pointer;outline:none}
+select:hover{border-color:var(--border2)}
+select:focus{border-color:var(--accent)}
+.tabs{display:flex;gap:3px;background:var(--bg3);padding:3px;border-radius:var(--r);border:1px solid var(--border)}
+.tab{padding:.28rem .7rem;border-radius:5px;font-size:12px;cursor:pointer;color:var(--text3);border:none;background:none;font-family:var(--font);transition:all .13s;white-space:nowrap}
+.tab.act{background:var(--accent);color:#fff;font-weight:500}
+.tab.act-gold{background:var(--gold);color:#0c0e13;font-weight:500}
+.tab:hover:not(.act):not(.act-gold){color:var(--text);background:var(--bg4)}
+
+/* ── Section heading ── */
+.sh{display:flex;align-items:center;gap:10px;margin:2rem 0 .9rem;padding-bottom:.7rem;border-bottom:1px solid var(--border)}
+.sn{font-size:13px;font-weight:500;color:var(--text2)}
+.scount{font-family:var(--mono);font-size:10px;color:var(--text3);margin-left:auto}
+.official-badge{font-size:10px;font-family:var(--mono);background:var(--gold-bg);color:var(--gold);border:1px solid rgba(232,160,32,.3);padding:2px 8px;border-radius:20px;letter-spacing:.05em}
+
+/* ── Question card ── */
+.qc{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rl);padding:1.1rem 1.35rem;margin-bottom:.65rem;transition:border-color .18s}
+.qc:hover{border-color:var(--border2)}
+.qc.cor{border-color:rgba(48,208,138,.25)}
+.qc.wrg{border-color:rgba(240,96,96,.18)}
+.qc.official{border-color:rgba(232,160,32,.2)}
+.qc.official:hover{border-color:rgba(232,160,32,.4)}
+
+.qtop{display:flex;align-items:flex-start;gap:11px;margin-bottom:.85rem}
+.qnum{font-family:var(--mono);font-size:10px;font-weight:600;color:var(--text3);background:var(--bg4);border:1px solid var(--border);border-radius:5px;padding:3px 7px;flex-shrink:0;margin-top:1px;letter-spacing:.05em}
+.qnum.off{background:var(--gold-bg);border-color:rgba(232,160,32,.3);color:var(--gold)}
+
+/* Bilingual question text */
+.qtext-zh{font-size:13px;line-height:1.60;color:#7a8fb5;font-weight:400;flex:1;margin-top:5px;font-style:italic}
+.qtext-en{font-size:16px;line-height:1.80;color:#F0F4FF;font-weight:500;margin-top:0}
+
+/* ── Options ── */
+.opts{display:flex;flex-direction:column;gap:5px;margin-bottom:.85rem}
+.ol{display:flex;align-items:flex-start;gap:9px;padding:.55rem .75rem;border-radius:var(--r);border:1px solid var(--border);cursor:pointer;transition:all .13s}
+.ol:hover{background:var(--bg3);border-color:var(--border2)}
+.ol input{display:none}
+.ok{font-family:var(--mono);font-size:10px;font-weight:600;width:17px;height:17px;border-radius:4px;border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;color:var(--text3);transition:all .13s}
+.ol:hover .ok{border-color:var(--accent);color:var(--accent)}
+.opt-content{flex:1}
+.opt-zh{font-size:12px;line-height:1.50;color:#7a8fb5;font-style:italic}
+.opt-en{font-size:16px;line-height:1.60;color:#E8EEFF;margin-top:0}
+.ol.cor{background:var(--green-bg);border-color:var(--green)}
+.ol.cor .ok{background:var(--green);border-color:var(--green);color:#0c0e13}
+.ol.cor .opt-zh,.ol.cor .opt-en{color:var(--text)}
+.ol.wrg{background:var(--red-bg);border-color:var(--red)}
+.ol.wrg .ok{background:var(--red);border-color:var(--red);color:#fff}
+.ol.wrg .opt-zh,.ol.wrg .opt-en{color:var(--text)}
+.ol.sc{background:var(--accent-bg);border-color:var(--accent)}
+.ol.sc .ok{background:var(--accent);border-color:var(--accent);color:#fff}
+.ol.sc .opt-zh,.ol.sc .opt-en{color:var(--text)}
+
+/* ── Q footer ── */
+.qfoot{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.cpill{font-size:10px;font-family:var(--mono);padding:2px 8px;border-radius:20px;letter-spacing:.03em}
+.offpill{background:var(--gold-bg);color:var(--gold);border:1px solid rgba(232,160,32,.3);font-size:10px;font-family:var(--mono);padding:2px 8px;border-radius:20px}
+.rb{font-size:11px;font-weight:600;font-family:var(--mono);padding:2px 8px;border-radius:20px}
+.rb.c{background:var(--green-bg);color:var(--green)}
+.rb.w{background:var(--red-bg);color:var(--red)}
+.bsm{font-size:11px;padding:3px 9px;border-radius:var(--r);border:1px solid var(--border2);background:transparent;color:var(--text3)}
+.bsm:hover{background:var(--bg3);color:var(--text)}
+.bsm.show{border-color:var(--accent);color:var(--accent)}
+.bsm.show:hover{background:var(--accent-bg)}
+
+/* ── Explanation ── */
+.exp{display:none;margin-top:.8rem;padding:.85rem 1rem;background:var(--bg3);border-radius:var(--r);border-left:3px solid var(--accent)}
+.exp.show{display:block}
+.eans{font-family:var(--mono);font-size:11px;color:var(--accent);font-weight:600;margin-bottom:5px;letter-spacing:.05em}
+.etxt-zh{font-size:12px;line-height:1.60;color:#7a8fb5;font-style:italic;margin-bottom:4px}
+.etxt-en{font-size:16px;line-height:1.72;color:#E8EEFF;font-style:normal;margin-bottom:6px}
+.esrc{margin-top:7px;padding-top:7px;border-top:1px solid var(--border);font-size:11px;color:var(--text3);font-family:var(--mono)}
+
+/* ── Category pills ── */
+.c術語定義{background:rgba(158,128,245,.13);color:#c4b5fd}
+.c標準範圍與應用{background:rgba(38,200,180,.09);color:var(--teal)}
+.c組織全景與規劃{background:rgba(74,140,240,.11);color:var(--accent2)}
+.c領導與支援{background:rgba(245,184,48,.09);color:var(--amber)}
+.c服務組合與交付{background:rgba(48,208,138,.09);color:var(--green)}
+.c關係與協議管理{background:rgba(240,112,128,.09);color:var(--coral)}
+.c服務設計轉移變更{background:rgba(74,140,240,.13);color:#93c5fd}
+.c事故問題請求管理{background:rgba(240,96,96,.09);color:var(--red)}
+.c服務保證{background:rgba(38,200,180,.12);color:#5eead4}
+.c績效評估與改善{background:rgba(158,128,245,.09);color:var(--purple)}
+.c稽核實務{background:rgba(245,184,48,.07);color:#d97706}
+.cApmg認證與稽核架構{background:var(--gold-bg);color:var(--gold)}
+.c條文填空{background:rgba(98,180,245,.12);color:#60b4f5;border:1px solid rgba(98,180,245,.25)}
+
+/* ── Modal ── */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:200;align-items:center;justify-content:center}
+.overlay.show{display:flex}
+.modal{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--rl);padding:2rem 2.25rem;max-width:420px;width:90%;text-align:center}
+.mscore{font-family:var(--mono);font-size:52px;font-weight:600;margin:.75rem 0 .4rem}
+.mscore.p{color:var(--green)}.mscore.f{color:var(--red)}
+.mverdict{font-size:15px;font-weight:500;margin-bottom:.4rem}
+.mdetail{font-size:13px;color:var(--text2);margin-bottom:1.4rem}
+.mbtns{display:flex;gap:8px;justify-content:center}
+#stop{position:fixed;bottom:1.5rem;right:1.5rem;width:34px;height:34px;background:var(--bg3);border:1px solid var(--border2);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text2);font-size:15px;opacity:0;transition:opacity .2s;z-index:100}
+#stop.vis{opacity:1}
+#stop:hover{background:var(--bg4);color:var(--text)}
+.empty{text-align:center;padding:3rem 0;color:var(--text3)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sb-head">
+    <div class="logo">APMG · ISO/IEC 20000</div>
+    <div class="sb-title">完整考試題庫<br>官方樣本 40 + 模擬 200 題</div>
+    <div class="sb-sub">閉卷 · 40 題 · 65% 通過</div>
+  </div>
+  <div class="stats">
+    <div class="sc"><div class="sv a" id="s-tot">240</div><div class="sl">總題數</div></div>
+    <div class="sc"><div class="sv" id="s-ans">0</div><div class="sl">已作答</div></div>
+    <div class="sc"><div class="sv g" id="s-cor">0</div><div class="sl">答對</div></div>
+    <div class="sc"><div class="sv m" id="s-pct">—</div><div class="sl">正確率</div></div>
+  </div>
+  <div class="prow">
+    <div class="plbl"><span>Progress</span><span id="ptxt">0 / 270</span></div>
+    <div class="pbar"><div class="pfill" id="pfill"></div></div>
+  </div>
+  <nav class="nav" id="snav"></nav>
+  <div class="sbc">
+    <button class="btn btn-gold" onclick="setMode('official')">★ Official 40</button>
+    <button class="btn btn-p" onclick="examMode()">▶ Mock Exam 40</button>
+    <button class="btn" onclick="filterSt('wrong')">Wrong only</button>
+    <button class="btn" onclick="filterSt('unanswered')">Unanswered</button>
+    <button class="btn btn-d" onclick="doReset()">↺ Reset all</button>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main" id="mcont">
+  <div class="ph">
+    <div class="ptag">Official Sample + Mock Exam + Clause Fill-in — 270 Questions</div>
+    <h1 class="ptitle">APMG ISO/IEC 20000 Auditor — Complete Question Bank</h1>
+    <p class="pdesc"><strong style="color:var(--gold)">40 Official APMG Sample Questions (Jan 2019)</strong> + 200 mock + 30 clause fill-in. English primary, Chinese supplementary.<br>Exam: Closed book · 40 MCQ · 1 hour · Pass 65% (26/40).</p>
+  </div>
+
+  <div class="notice">
+    <strong>★ Official Sample Paper (January 2019)</strong>: All 40 official APMG sample questions. English primary, Chinese supplementary. <strong style="color:var(--accent2)">New:</strong> 30 clause fill-in questions added.
+  </div>
+
+  <div class="fbar">
+    <span class="flbl">篩選：</span>
+    <select id="fcat" onchange="render()">
+      <option value="">All categories</option>
+      <option value="__official__">★ Official sample</option>
+      <option>術語定義</option>
+      <option>標準範圍與應用</option>
+      <option>組織全景與規劃</option>
+      <option>領導與支援</option>
+      <option>服務組合與交付</option>
+      <option>關係與協議管理</option>
+      <option>服務設計轉移變更</option>
+      <option>事故問題請求管理</option>
+      <option>服務保證</option>
+      <option>績效評估與改善</option>
+      <option>稽核實務</option>
+      <option>Apmg認證與稽核架構</option>
+      <option>條文填空</option>
+    </select>
+    <select id="fst" onchange="render()">
+      <option value="">All status</option>
+      <option value="unanswered">Unanswered</option>
+      <option value="correct">Correct</option>
+      <option value="wrong">Incorrect</option>
+    </select>
+    <div class="tabs">
+      <button class="tab act" id="tab-all" onclick="setMode('all')">All</button>
+      <button class="tab" id="tab-official" onclick="setMode('official')">Official</button>
+      <button class="tab" id="tab-mock" onclick="setMode('mock')">Mock</button>
+      <button class="tab" id="tab-exam" onclick="examMode()">Exam mode</button>
+    </div>
+  </div>
+
+  <div id="qwrap"></div>
+</main>
+</div>
+
+<div class="overlay" id="smodal">
+  <div class="modal">
+    <div style="font-size:11px;color:var(--text3);font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase">Exam Result</div>
+    <div class="mscore" id="mscore">—</div>
+    <div class="mverdict" id="mverdict">—</div>
+    <div class="mdetail" id="mdetail">—</div>
+    <div class="mbtns">
+      <button class="btn btn-p" onclick="closeModal()">View Explanations</button>
+      <button class="btn" onclick="doReset()">Restart</button>
+    </div>
+  </div>
+</div>
+<div id="stop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</div>
+
+<script>
+// ── OFFICIAL and QS arrays are injected below ──
+// ── OFFICIAL APMG SAMPLE PAPER (January 2019) — 40 questions ──────────────────
+// Translated to Traditional Chinese with bilingual display
+const OFFICIAL = [
+{id:"O1",
+ q_en:"Which statement is the correct description of the contents of Parts 2 and 3 of ISO/IEC 20000?",
+ q_zh:"以下哪個陳述正確描述了 ISO/IEC 20000 第 2 部分和第 3 部分的內容？",
+ opts_en:["Part 2 – terms and definitions / Part 3 – guidance on scope definition and applicability",
+           "Part 2 – guidance on conformity assessment / Part 3 – terms and definitions",
+           "Part 2 – guidance on scope definition and applicability / Part 3 – guidance on the application of service management systems",
+           "Part 2 – guidance on the application of service management systems / Part 3 – guidance on scope definition and applicability"],
+ opts_zh:["第 2 部分 — 用語和定義 / 第 3 部分 — 範圍定義和適用性指南",
+           "第 2 部分 — 符合性評估指南 / 第 3 部分 — 用語和定義",
+           "第 2 部分 — 範圍定義和適用性指南 / 第 3 部分 — 服務管理系統應用指南",
+           "第 2 部分 — 服務管理系統應用指南 / 第 3 部分 — 範圍定義和適用性指南"],
+ ans:3,
+ exp_zh:"ISO/IEC 20000-2 是服務管理系統應用的行為準則（Code of Practice）；ISO/IEC 20000-3 提供範圍定義和適用性的指導綱要。",
+ exp_en:"ISO/IEC 20000-2 is a code of practice for the application of SMS; ISO/IEC 20000-3 provides guidance on scope definition and applicability.",
+ src:"ISO/IEC 20000 系列標準結構"},
+{id:"O2",
+ q_en:"If a service provider organization has outsourced its incident management process to a supplier, which activity is required by the service provider organization to demonstrate control of the process operated by the supplier?",
+ q_zh:"若服務提供者組織已將其事故管理流程委外給供應商，服務提供者組織需要執行哪項活動以展現對供應商所運作流程的控制？",
+ opts_en:["Ownership of all incidents",
+           "Accountability for the incident management process requirements",
+           "Recording of incidents",
+           "Allocation of classifications to incidents"],
+ opts_zh:["所有事故的所有權",
+           "對事故管理流程要求的可歸責性",
+           "事故的記錄",
+           "事故的分類分配"],
+ ans:1,
+ exp_zh:"依第 8.2.3.1 條：組織應對本標準中規定的要求事項和服務的交付負最終責任（retain accountability）。當流程委外給供應商時，組織需保留對流程要求的可歸責性，以展現控制。",
+ exp_en:"Per clause 8.2.3.1: The organization shall retain accountability for the requirements regardless of which party operates the process.",
+ src:"§ 8.2.3.1"},
+{id:"O3",
+ q_en:"Which activity is included in the 'Context of the organization' element of the SMS?",
+ q_zh:"以下哪項活動包含在 SMS 的「組織全景」要素中？",
+ opts_en:["Plan the SMS","Documented information","Scope of the SMS","Continual improvement"],
+ opts_zh:["規劃 SMS","文件化資訊","SMS 的範圍","持續改善"],
+ ans:2,
+ exp_zh:"「組織全景」（第 4 章）包含：4.1 瞭解組織及其全景、4.2 瞭解關注方需求、4.3 決定 SMS 的範圍、4.4 服務管理系統。「SMS 的範圍」（4.3）屬於第 4 章，而非規劃（第 6 章）、文件化資訊（第 7 章）或持續改善（第 10 章）。",
+ exp_en:"'Context of the organization' (Clause 4) includes: 4.1 Understanding context, 4.2 Interested parties, 4.3 Scope of the SMS, 4.4 SMS. The scope (4.3) belongs here.",
+ src:"§ 4 組織全景"},
+{id:"O4",
+ q_en:"The purpose of testing new or changed services is to verify that they fulfil which of the following?",
+ q_zh:"測試新增或變更服務的目的是驗證其符合以下哪些要求？",
+ opts_en:["Service level agreements and acceptance criteria",
+           "Service requirements and documented design",
+           "Service level agreements and documented tests",
+           "Service requirements and documented tests"],
+ opts_zh:["服務等級協議和驗收準則",
+           "服務要求和文件化設計",
+           "服務等級協議和文件化測試",
+           "服務要求和文件化測試"],
+ ans:1,
+ exp_zh:"依第 8.5.2.3 條：新增或變更服務應加以建立並測試，以驗證符合服務需求（service requirements）、文件化設計（documented design）和議定的服務驗收準則。",
+ exp_en:"Per clause 8.5.2.3: Services shall be built and tested to verify that they meet the service requirements, conform to the documented design and meet the agreed service acceptance criteria.",
+ src:"§ 8.5.2.3"},
+{id:"O5",
+ q_en:"In the business relationship management process, there is a requirement to appoint one or more designated individuals. What is this role required to manage?",
+ q_zh:"在營運關係管理流程中，要求指派一名或多名特定人員。此角色需要管理什麼？",
+ opts_en:["Customer requirements and customer satisfaction",
+           "The customer relationship and customer requirements",
+           "The customer relationship and customer satisfaction",
+           "The customer relationship, customer requirements and customer satisfaction"],
+ opts_zh:["客戶要求和客戶滿意度",
+           "客戶關係和客戶要求",
+           "客戶關係和客戶滿意度",
+           "客戶關係、客戶要求和客戶滿意度"],
+ ans:2,
+ exp_zh:"依第 8.3.2 條：指定人員（designated individual）負責管理「客戶關係（customer relationship）」和維持「客戶滿意度（customer satisfaction）」。官方 Rationale 明確指出：該角色不負責管理「客戶要求（customer requirements）」，因此選項 a、b、d 均因包含「客戶要求」而錯誤。選項 c 只包含客戶關係和客戶滿意度，是正確的。",
+ exp_en:"Per 8.3.2: The designated individual manages the customer relationship and maintains customer satisfaction — NOT customer requirements. Options a, b, d all incorrectly include customer requirements.",
+ src:"§ 8.3.2；官方 Rationale Q5"},
+{id:"O6",
+ q_en:"Which describes a primary role of a Registered Certification Body within the APMG Certification Scheme?",
+ q_zh:"以下哪項描述了 APMG 認證計畫中登記認證機構（RCB）的主要角色？",
+ opts_en:["Provide auditors to assess service provider organizations against ISO/IEC 20000-1",
+           "Provide advice and guidance to service provider organizations who they are involved in certifying",
+           "Provide training to auditors involved in certification of a service management system based on ISO/IEC 20000",
+           "Manage and operate the APMG-International ISO/IEC 20000 certification and qualification schemes"],
+ opts_zh:["提供稽核員評估服務提供者組織是否符合 ISO/IEC 20000-1",
+           "向其所涉及認證的服務提供者組織提供建議和指導",
+           "為參與 ISO/IEC 20000 服務管理系統認證的稽核員提供培訓",
+           "管理和運作 APMG-International ISO/IEC 20000 認證和資格計畫"],
+ ans:0,
+ exp_zh:"RCB（登記認證機構）的主要角色是提供稽核員，對服務提供者組織依據 ISO/IEC 20000-1 進行評估和認證稽核。注意：RCB 不得向其正在認證的組織提供建議（避免利益衝突）；訓練稽核員是訓練機構（ATO）的工作；管理認證計畫是 APMG International 的角色。",
+ exp_en:"The primary role of an RCB is to provide auditors to assess organizations. RCBs cannot provide advice to organizations they are certifying (conflict of interest).",
+ src:"APMG 認證架構"},
+{id:"O7",
+ q_en:"What is the difference between Part 1 & Parts 2 and 3 of the ISO/IEC 20000 series?",
+ q_zh:"ISO/IEC 20000 系列的第 1 部分與第 2、3 部分有何差異？",
+ opts_en:["The other parts contain mandatory requirements whereas Part 1 provides supporting guidance",
+           "The other parts align with best practice whereas Part 1 does not",
+           "Part 1 contains mandatory requirements whereas the other parts provide supporting guidance",
+           "All these parts contain mandatory requirements"],
+ opts_zh:["其他部分包含強制性要求，而第 1 部分提供支援指導",
+           "其他部分符合最佳實踐，而第 1 部分則否",
+           "第 1 部分包含強制性要求，而其他部分提供支援指導",
+           "所有這些部分都包含強制性要求"],
+ ans:2,
+ exp_zh:"ISO/IEC 20000-1 是包含強制性要求（shall 語言）的規範標準，是認證的依據。ISO/IEC 20000-2 和 20000-3 是提供指導和建議的支援文件，不包含強制性要求。",
+ exp_en:"ISO/IEC 20000-1 is the specification standard containing mandatory requirements (shall). Parts 2 and 3 provide supporting guidance only.",
+ src:"ISO/IEC 20000 系列標準結構"},
+{id:"O8",
+ q_en:"Which record(s) or document(s) are required as evidence of conformity to the ISO/IEC 20000-1 service level management processes?",
+ q_zh:"哪些記錄或文件需要作為符合 ISO/IEC 20000-1 服務等級管理流程的證據？",
+ opts_en:["Minutes of customer satisfaction reviews",
+           "Reports for the last 12 months of performance against service targets",
+           "List of designated individuals who are responsible for managing the customer relationship",
+           "Schedule of changes listing approved changes"],
+ opts_zh:["客戶滿意度審查會議記錄",
+           "過去 12 個月服務目標績效報告",
+           "負責管理客戶關係的特定人員清單",
+           "列出已核准變更的變更排程"],
+ ans:1,
+ exp_zh:"服務等級管理（8.3.3 條）要求組織定期監視、審查和報告服務等級目標的績效。「過去 12 個月服務目標績效報告」直接對應此要求，是最主要的符合性證據。客戶滿意度審查（8.3.2）和特定人員清單（8.3.2）屬於營運關係管理；變更排程屬於變更管理。",
+ exp_en:"SLM (8.3.3) requires monitoring and reporting on performance against service level targets. 12-month reports directly evidence this requirement.",
+ src:"§ 8.3.3"},
+{id:"O9",
+ q_en:"In addition to the name of the unit and the services that they provide to the insurance company, what other factor is required to be considered when defining the scope of the service management system?",
+ q_zh:"除了單位名稱和其向保險公司提供的服務之外，定義服務管理系統範圍時還需要考量哪個其他因素？",
+ opts_en:["The services are only provided to internal customers",
+           "The service desk is provided by SSD",
+           "The list of service management processes excluded from scope",
+           "The web-based services require 24x7 service hours with 99.9% availability"],
+ opts_zh:["服務僅提供給內部客戶",
+           "服務台由 SSD 提供",
+           "排除在範圍之外的服務管理流程清單",
+           "網路服務需要 24x7 服務時間和 99.9% 可用性"],
+ ans:0,
+ exp_zh:"依第 4.3 條：確定 SMS 範圍時，除「服務名稱」和「服務清單」之外，應考量 4.3b — 即 4.2 條的關注方要求。「服務僅提供給內部客戶」正是關注方要求的一部分，影響範圍邊界的界定。  官方 Rationale 說明： • A（正確）：4.3b 要求考量 4.2 的要求，包括與 SMS 和服務相關的關注方。 • B（錯誤）：標準中沒有要求將外部供應商的細節納入 SMS 範圍定義考量。 • C（錯誤）：第 1.2 條明確規定不得排除第 4-10 章任何要求，因此列出排除流程的清單是不正確的。 • D（錯誤）：標準中沒有要求將服務目標的細節納入 SMS 範圍定義考量。",
+ exp_en:"Per 4.3: When defining scope (beyond name and services), consider 4.3b — requirements of 4.2, which includes interested parties relevant to SMS and services. Services only to internal customers is a 4.2 consideration. B is wrong: no requirement to consider external supplier details in scope definition. C is wrong: exclusion of clauses 4-10 is not acceptable. D is wrong: no requirement to include service target details in scope.",
+ src:"§ 4.3 & 4.2；官方 Rationale Q9"},
+{id:"O10",
+ q_en:"Which is the BEST description of what the continual improvement clause is required to be applied to?",
+ q_zh:"以下哪項最佳描述了持續改善條款需要應用的對象？",
+ opts_en:["Improvements to the service management system, but not the services",
+           "Improvements to the services, but not improvements to the service management system",
+           "Improvements to the services and the service management system",
+           "There are only general requirements, they are not specific"],
+ opts_zh:["服務管理系統的改善，但不包括服務",
+           "服務的改善，但不包括服務管理系統的改善",
+           "服務和服務管理系統的改善",
+           "只有一般要求，沒有具體規定"],
+ ans:2,
+ exp_zh:"依第 10.2 條：組織應持續改善服務管理系統及服務（the SMS and the services）的合宜性、適切性及有效性。兩者都需要持續改善。",
+ exp_en:"Per clause 10.2: The organization shall continually improve the suitability, adequacy and effectiveness of the SMS and the services.",
+ src:"§ 10.2"},
+{id:"O11",
+ q_en:"Which document is NOT defined as a record?",
+ q_zh:"以下哪份文件「不是」記錄（record）的定義？",
+ opts_en:["Change request audit trail","A report showing service trends","Service level agreement","A supplier performance report"],
+ opts_zh:["變更請求稽核軌跡","顯示服務趨勢的報告","服務等級協議","供應商績效報告"],
+ ans:2,
+ exp_zh:"記錄（Record，3.2.12）定義為：記載結果達成的文件或提供活動執行的證據。SLA 是雙方之間的協議（Agreement），用於識別服務及其績效，是一份協議文件而非記錄。稽核軌跡、趨勢報告、供應商績效報告都是記錄活動結果的文件，符合記錄的定義。",
+ exp_en:"Record (3.2.12) is defined as a document stating results achieved or providing evidence of activities. An SLA is an agreement document, not a record of results.",
+ src:"§ 3.2.12, 3.2.20"},
+{id:"O12",
+ q_en:"Where an external supplier to a service provider organization is using a sub-contracted supplier, who is responsible to the service provider organization if the sub-contracted supplier does not meet their contractual obligations?",
+ q_zh:"當服務提供者組織的外部供應商使用分包供應商時，若分包供應商未能履行契約義務，誰對服務提供者組織負責？",
+ opts_en:["The external supplier","The sub-contracted supplier","The service provider organization's contract manager","The service provider organization's business relationship manager"],
+ opts_zh:["外部供應商","分包供應商","服務提供者組織的契約管理員","服務提供者組織的營運關係管理員"],
+ ans:0,
+ exp_zh:"依第 8.3.4.1 條備註 1：外部供應商包括指定的主要供應商，但不包含其分包供應商。組織與外部供應商簽訂契約，外部供應商對組織負責，包括其分包供應商的行為。組織與分包供應商之間沒有直接的契約關係。",
+ exp_en:"Per 8.3.4.1 Note 1: External suppliers include designated lead suppliers but not their sub-contracted suppliers. The external supplier remains responsible to the organization.",
+ src:"§ 8.3.4.1 Note 1"},
+{id:"O13",
+ q_en:"Which one is required to be included in a service management plan?",
+ q_zh:"以下哪一項需要包含在服務管理計畫中？",
+ opts_en:["How to manage information security effectively",
+           "How to understand the customer and their business drivers",
+           "How the effectiveness of the SMS and services will be measured",
+           "How to define and control components of the service"],
+ opts_zh:["如何有效管理資訊安全",
+           "如何了解客戶及其業務驅動因素",
+           "如何量測 SMS 和服務的有效性",
+           "如何定義和控制服務元件"],
+ ans:2,
+ exp_zh:"依第 6.3 h) 條：服務管理計畫應包含如何量測、稽核、報告和改善服務管理系統和服務的有效性。選項 a) 屬於資訊安全管理（8.7.3）；選項 b) 屬於客戶關係管理；選項 d) 屬於組態管理（8.2.6）。",
+ exp_en:"Per clause 6.3 h): The service management plan shall include how the effectiveness of the SMS and the services will be measured, audited, reported and improved.",
+ src:"§ 6.3 h)"},
+{id:"O14",
+ q_en:"Why are surveillance audits conducted?",
+ q_zh:"為什麼要進行監視稽核（surveillance audits）？",
+ opts_en:["To re-issue a certificate if NO major nonconformities are found",
+           "To ensure that all aspects of the management system are monitored on a regular basis",
+           "To audit the management system on behalf of the customer",
+           "To produce a gap analysis to help a service provider organization understand its readiness for certification"],
+ opts_zh:["若未發現重大不符合，重新頒發證書",
+           "確保管理系統的所有方面都定期受到監視",
+           "代表客戶對管理系統進行稽核",
+           "產生差距分析，幫助服務提供者組織了解其認證準備情況"],
+ ans:1,
+ exp_zh:"監視稽核（Surveillance Audit）是在認證週期中（通常每年至少一次）由 RCB 執行，目的是確保管理系統的所有方面都定期受到監視，確認組織持續符合標準要求。重新頒發證書是再認證稽核（Re-certification Audit）的目的；差距分析是認證前的準備活動。",
+ exp_en:"Surveillance audits ensure all aspects of the management system are monitored regularly. Re-issuing certificates is the purpose of re-certification audits.",
+ src:"APMG 認證架構"},
+{id:"O15",
+ q_en:"Which role is required to conduct reviews of the SMS and services at planned intervals?",
+ q_zh:"哪個角色需要按規劃之期間對 SMS 和服務進行審查？",
+ opts_en:["Internal auditor","Business relationship manager","Supplier manager","Top management"],
+ opts_zh:["內部稽核員","營運關係管理員","供應商管理員","最高管理階層"],
+ ans:3,
+ exp_zh:"依第 9.3 條：最高管理階層（top management）應於規劃之期間審查組織的 SMS 和服務，以確保其持續的適切性、合宜性和有效性。這是管理審查，由最高管理階層主導。",
+ exp_en:"Per clause 9.3: Top management shall review the organization's SMS and the services at planned intervals to ensure their continuing suitability, adequacy and effectiveness.",
+ src:"§ 9.3"},
+{id:"O16",
+ q_en:"Which finding describes a nonconformity against ISO/IEC 20000-1? (A bank's internal group, with incident management outsourced to SSD. SSD controlled the definition of the interface between incident and problem management processes.)",
+ q_zh:"以下哪項發現描述了對 ISO/IEC 20000-1 的不符合事項？（一家銀行的內部服務集團，事故管理委外給 SSD 執行。SSD 控制了事故管理與問題管理流程介面的定義。）",
+ opts_en:["The internal group defined how incidents will be prioritized",
+           "SSD use its own equivalent of the incident management process as agreed with the internal group",
+           "The internal group receives weekly statistics from SSD on the number of incidents reported",
+           "SSD controlled the definition of the interface between the incident management and problem management processes"],
+ opts_zh:["內部服務集團定義了事故的優先排序方式",
+           "SSD 使用其等效的事故管理流程，並已與內部服務集團協議",
+           "內部服務集團每週從 SSD 收到事故統計數據",
+           "SSD 控制了事故管理和問題管理流程之間介面的定義"],
+ ans:3,
+ exp_zh:"依官方 Rationale（補充參考文件第 10 節）： • A（符合）：內部服務集團定義事故的優先排序方式是符合要求的，因為標準要求服務提供者透過控制流程的定義來展現對其他方運作流程的治理。 • B（符合）：供應商使用其等效的流程是合理的，只要該流程已與內部服務集團議定，且服務提供者可展現對流程定義的控制。 • C（符合）：服務提供者應決定流程績效，每週從 SSD 接收統計數據是符合此要求的。 • D（不符合）：服務提供者應控制與其他流程介面的定義。SSD 控制了事故管理和問題管理流程介面的定義，意味著組織喪失了對此關鍵設計決策的控制，構成不符合事項。",
+ exp_en:"Per Rationale, supplementary ref. paper 10: A, B, C all conform — org controls process definitions, suppliers can use equivalent processes if agreed, org determines performance. D is a nonconformity: the service provider shall control the definition of interfaces to other processes — SSD controlling this interface definition violates accountability.",
+ src:"§ 8.2.3；官方 Rationale Q16"},
+{id:"O17",
+ q_en:"What is an audit carried out by the Registered Certification Body at least annually which will normally focus on areas of major change and any weaknesses identified during previous audits?",
+ q_zh:"什麼是由登記認證機構至少每年執行一次，通常聚焦於重大變更領域和前次稽核中識別出的弱點的稽核？",
+ opts_en:["Second party audit","Surveillance audit","Re-certification audit","Internal audit"],
+ opts_zh:["第二方稽核","監視稽核","再認證稽核","內部稽核"],
+ ans:1,
+ exp_zh:"監視稽核（Surveillance Audit）由 RCB 至少每年執行一次，通常聚焦於重大變更領域和前次稽核中識別出的弱點，而非完整的全面審查。再認證稽核（Re-certification Audit）在認證到期時（通常 3 年）執行，進行完整的重新評估。",
+ exp_en:"Surveillance audits are conducted by the RCB at least annually, focusing on major changes and previous weaknesses. Re-certification audits happen at certification expiry for full reassessment.",
+ src:"APMG 認證架構"},
+{id:"O18",
+ q_en:"Which describes the scope of ISO/IEC 20000-1?",
+ q_zh:"以下哪項描述了 ISO/IEC 20000-1 的範圍？",
+ opts_en:["Specifies requirements for a service provider organization to establish, implement, maintain and continually improve a service management system",
+           "Ensures that services are always delivered to the highest standard",
+           "Recommends the best approach for planning and organizing service management",
+           "Is a quality benchmark to which managed service provider organizations should aspire"],
+ opts_zh:["規定組織建立、實作、維持和持續改善服務管理系統的要求",
+           "確保服務始終以最高標準交付",
+           "建議規劃和組織服務管理的最佳方法",
+           "是受管理的服務提供者組織應該努力達到的品質基準"],
+ ans:0,
+ exp_zh:"依第 1.1 條：本標準規定了組織建立、實作、維持和持續改善服務管理系統（SMS）的要求事項。這四個動詞（建立/實作/維持/持續改善）是標準的核心範圍描述。",
+ exp_en:"Per clause 1.1: This document specifies requirements for an organization to establish, implement, maintain and continually improve a SMS.",
+ src:"§ 1.1"},
+{id:"O19",
+ q_en:"What is a reason for keeping records?",
+ q_zh:"保存記錄的原因是什麼？",
+ opts_en:["To ensure that changes to documents are controlled",
+           "To demonstrate conformity to requirements",
+           "To prevent the unintended use of obsolete documents",
+           "To identify the location of each configuration item"],
+ opts_zh:["確保文件的變更受到控制",
+           "展現對要求的符合性",
+           "防止無意間使用過時文件",
+           "識別每個組態項目的位置"],
+ ans:1,
+ exp_zh:"依第 3.2.12 條（記錄的定義）及第 7.5.4 l) 條：保存記錄的主要目的是提供活動執行的證據，以展現對標準要求事項和組織 SMS 的符合性。選項 a 和 c 是文件控制的目的（7.5.3），不是記錄的目的。",
+ exp_en:"Per 3.2.12 and 7.5.4 l): Records provide evidence of conformity to requirements. Options a and c are purposes of document control, not records.",
+ src:"§ 3.2.12, 7.5.4 l)"},
+{id:"O20",
+ q_en:"Who are the results of an internal audit required to be reported to?",
+ q_zh:"內部稽核的結果需要向誰報告？",
+ opts_en:["Registered Certification Body","The relevant management","Top management","The internal audit team"],
+ opts_zh:["登記認證機構","相關管理階層","最高管理階層","內部稽核小組"],
+ ans:1,
+ exp_zh:"依第 9.2.2 d) 條：確保稽核的結果對相關管理階層（relevant management）報告。注意：是「相關管理階層」而非一定是「最高管理階層」。內部稽核結果應報告給對稽核範圍有管理責任的人員。",
+ exp_en:"Per clause 9.2.2 d): ensure that the results of the audits are reported to relevant management — not necessarily top management.",
+ src:"§ 9.2.2 d)"},
+{id:"O21",
+ q_en:"Which information is required to be provided in a service report?",
+ q_zh:"服務報告中需要提供哪些資訊？",
+ opts_en:["Service trends",
+           "The definition of the scope of the service management system",
+           "Identification and assessment of service risks",
+           "Results of any service testing performed during the period"],
+ opts_zh:["服務趨勢",
+           "服務管理系統範圍的定義",
+           "服務風險的識別和評估",
+           "該期間執行的任何服務測試結果"],
+ ans:0,
+ exp_zh:"依第 9.4 條：服務報告應包含趨勢（trends）。服務報告的目的是基於 SMS 活動和服務交付資訊呈現績效和有效性，且必須包含趨勢資訊。SMS 範圍是 4.3 條的文件，不是服務報告的內容。",
+ exp_en:"Per clause 9.4: Service reporting shall include trends. Service reports must contain trend information.",
+ src:"§ 9.4"},
+{id:"O22",
+ q_en:"Is ISO/IEC 20000-1 certification still applicable? (Demand management outsourced but accountability retained in plans.)",
+ q_zh:"ISO/IEC 20000-1 認證是否仍然適用？（需求管理已委外，但計畫中已定義如何保留可歸責性。）",
+ opts_en:["Yes, because accountability for the demand management process has been defined",
+           "No, because it CANNOT rely on evidence of the accountability for the demand management process",
+           "No, because the specialist external company should be accountable for the demand management process",
+           "Yes, because the demand management process requirements are covered by the internal capacity management requirements"],
+ opts_zh:["是的，因為需求管理流程的可歸責性已被定義",
+           "否，因為無法依賴需求管理流程可歸責性的證據",
+           "否，因為專業外部公司應對需求管理流程負責",
+           "是的，因為需求管理流程要求涵蓋於內部容量管理要求中"],
+ ans:0,
+ exp_zh:"依官方 Rationale（補充參考文件第 10 節）： • A（正確）：計畫中已定義如何保留對需求管理流程的可歸責性，因此認證仍然適用。 • B（錯誤）：沒有任何證據顯示需求管理無法被依賴，Rationale 明確指出「沒有證據顯示需求管理不能被依賴」。 • C（錯誤）：可歸責性由服務提供者保留，而非由外部專業公司承擔，因此此陳述不正確。 • D（錯誤）：需求管理流程的要求不被容量管理所涵蓋（兩者是不同的獨立流程）。",
+ exp_en:"Per Rationale: A is correct — accountability for demand management is retained in the plans. B is wrong — no evidence the process cannot be relied upon. C is wrong — accountability stays with the service provider, not the specialist. D is wrong — demand management requirements are NOT covered by capacity management (8.4.2 ≠ 8.4.3).",
+ src:"§ 8.2.3.1, 8.4.2, 8.4.3；官方 Rationale Q22"},
+{id:"O23",
+ q_en:"An organization is preparing for a new service introduction. Requirements have been agreed. Service design and transition are about to commence. Which document would serve as evidence of conformity for the activities executed so far?",
+ q_zh:"組織正在準備引入新服務。要求已被議定。服務設計和轉移即將開始。哪份文件可作為迄今已執行活動符合性的證據？",
+ opts_en:["Service build detailed plans","Human resource requirements","Service requirements documentation","Service design documentation"],
+ opts_zh:["服務建立詳細計畫","人力資源要求","服務要求文件","服務設計文件"],
+ ans:2,
+ exp_zh:"題目說明「要求已被議定，服務設計和轉移即將開始」，表示目前的進度是服務要求（8.2.2）已完成，設計（8.5.2.2）尚未開始。因此，「服務要求文件」是迄今已執行活動的符合性證據。服務設計文件（d）是設計階段的輸出，尚未完成。",
+ exp_en:"Requirements have been agreed (8.2.2 complete), design is about to begin. The evidence for activities executed so far is the service requirements documentation.",
+ src:"§ 8.2.2"},
+{id:"O24",
+ q_en:"What is the relationship between ISO/IEC 20000, ISO 9001 and ISO/IEC 27001?",
+ q_zh:"ISO/IEC 20000、ISO 9001 和 ISO/IEC 27001 之間的關係是什麼？",
+ opts_en:["The management systems of all three can be integrated",
+           "It is necessary for service provider organizations to be certified against all of them",
+           "ISO/IEC 20000 applies to services, whereas ISO 9001 and ISO/IEC 27001 cannot be used effectively in a service organization",
+           "ISO 9001 deals mainly with customer complaints about quality"],
+ opts_zh:["這三者的管理系統都可以整合",
+           "服務提供者組織必須獲得所有三個認證",
+           "ISO/IEC 20000 適用於服務，而 ISO 9001 和 ISO/IEC 27001 不能有效用於服務組織",
+           "ISO 9001 主要處理客戶對品質的投訴"],
+ ans:0,
+ exp_zh:"三者均採用 Annex SL（高階結構），使得管理系統可以整合。不需要同時取得所有三個認證。ISO/IEC 27013 甚至提供了 20000-1 和 27001 整合的具體指導。三個標準各有其適用範圍，均可適用於服務提供者組織。",
+ exp_en:"All three share the Annex SL High Level Structure, enabling integrated management systems. Certification against all three is not mandatory. ISO/IEC 27013 provides integration guidance.",
+ src:"ISO 管理系統標準整合架構"},
+{id:"O25",
+ q_en:"Which activity is required by the Leadership element in the SMS?",
+ q_zh:"SMS 中「領導」要素需要哪項活動？",
+ opts_en:["Scope definition","Ensuring the SMS achieves its intended outcomes","Determine competence of persons","Identify the technology used to deliver the services"],
+ opts_zh:["範圍定義","確保 SMS 達成其預期成果","決定人員的職能","識別用於交付服務的技術"],
+ ans:1,
+ exp_zh:"依第 5.1 i) 條：最高管理階層應確保 SMS 達成其預期成果（ensuring that the SMS achieves its intended outcome(s)）。範圍定義屬於第 4 章（組織全景）；決定人員職能屬於第 7 章（支援）；識別技術屬於第 6.3 條（規劃）。",
+ exp_en:"Per clause 5.1 i): Leadership requires ensuring the SMS achieves its intended outcomes. Scope is Clause 4; competence is Clause 7; technology is 6.3.",
+ src:"§ 5.1 i)"},
+{id:"O26",
+ q_en:"What is the objective of service reporting?",
+ q_zh:"服務報告的目的是什麼？",
+ opts_en:["To report on the effectiveness and efficiency of the SMS",
+           "To monitor achievement of the service management plans in a timely manner and to support management decisions",
+           "To report on customer satisfaction across all services in a reliable and accurate manner",
+           "To supply useful information to interested parties for decision making and communication"],
+ opts_zh:["報告 SMS 的有效性和效率",
+           "及時監視服務管理計畫的達成情況並支援管理決策",
+           "以可靠和準確的方式報告所有服務的客戶滿意度",
+           "向關注方提供有用資訊以供決策和溝通"],
+ ans:3,
+ exp_zh:"依官方補充參考文件 3.9 及第 9.4 條：服務報告的目標是向關注方提供有用資訊以供決策和溝通（supply useful information to interested parties for decision making and communication）。  官方 Rationale 說明： • A（錯誤）：報告 SMS 的有效性和效率是一個要求，但也應包含服務的報告，且這不是整體目標。 • B（錯誤）：「及時監視服務管理計畫的達成情況」只是服務報告流程目標的一部分。 • C（錯誤）：客戶滿意度量測不是服務報告的特定必要內容，且這不是其目標。 • D（正確）：服務報告的目標是向關注方提供有用資訊以供決策和溝通。",
+ exp_en:"Per Supplementary ref. paper 3.9: the objective of service reporting is to supply useful information to interested parties for decision making and communication. Options a, b, c each capture only part of the objective.",
+ src:"§ 9.4；官方 Rationale Q26"},
+{id:"O27",
+ q_en:"Which information is required for each configuration item (CI)?",
+ q_zh:"每個組態項目（CI）需要哪些資訊？",
+ opts_en:["Location and names of users at the location",
+           "Associated requests for change and cost of last change",
+           "Status and relationship with other CIs",
+           "Owner and associated problems"],
+ opts_zh:["位置和該位置的使用者名稱",
+           "相關變更請求和最後一次變更的成本",
+           "狀態和與其他 CI 的關係",
+           "擁有者和相關問題"],
+ ans:2,
+ exp_zh:"依第 8.2.6 條：每個 CI 的組態資訊應包括：a) 唯一識別；b) 組態項目類型；c) 描述；d) 與其他 CI 的關係；e) 狀態。選項 c 中的「狀態」（e 項）和「與其他 CI 的關係」（d 項）都在標準明確要求的清單中。其他選項的內容（位置、使用者名稱、變更成本、擁有者、相關問題）不在標準的 CI 必要資訊清單中。",
+ exp_en:"Per 8.2.6: Each CI must include: a) unique identification; b) type; c) description; d) relationship with other CIs; e) status. Option c covers items d and e.",
+ src:"§ 8.2.6"},
+{id:"O28",
+ q_en:"The service management plan defines risk management approach including risk acceptance criteria. The information security process description defines a different risk approach using controls. How would this finding be classified?",
+ q_zh:"服務管理計畫定義了包括風險接受準則的風險管理方法。資訊安全管理流程描述定義了使用控制措施的不同風險管理方法。這個發現應如何分類？",
+ opts_en:["Conformant with ISO/IEC 20000-1; no further comment required",
+           "Conformant with ISO/IEC 20000-1 but an area for potential improvement (an observation)",
+           "A nonconformity against ISO/IEC 20000-1",
+           "Out of scope for an ISO/IEC 20000-1 assessment and therefore NOT relevant"],
+ opts_zh:["符合 ISO/IEC 20000-1；無需進一步說明",
+           "符合 ISO/IEC 20000-1 但有改善空間（一項觀察）",
+           "對 ISO/IEC 20000-1 的不符合事項",
+           "超出 ISO/IEC 20000-1 評估範圍，因此不相關"],
+ ans:0,
+ exp_zh:"依官方 Rationale 第 28 題及第 8.7.3.2 與 6.1 條： • A（正確/符合）：資訊安全管理流程中的風險管理方法需要使用控制措施來管理資安特有的風險。這是特定要求，標準並未規定此方法必須與服務管理計畫中其他領域的方法相同。因此，兩種不同的風險管理方法是允許的，不需要記錄為觀察或不符合。 • B（錯誤）：不需要記錄為觀察，因為這是符合要求的。 • C（錯誤）：這不是不符合，標準允許不同領域採用不同的風險管理方法。 • D（錯誤）：兩種風險管理方法都是標準的要求，因此都在稽核範圍內（不是 out of scope）。",
+ exp_en:"Per Rationale 8.7.3.2 & 6.1: The information security risk approach (using controls) is a specific requirement separate from the general risk approach in the service management plan. The standard does NOT require both approaches to be the same. This is fully conformant — no observation or NC needed.",
+ src:"§ 8.7.3.2, 6.1；官方 Rationale Q28"},
+{id:"O29",
+ q_en:"When are service continuity plans required to be re-tested?",
+ q_zh:"服務持續計畫何時需要重新測試？",
+ opts_en:["After a major change to the service environment",
+           "Frequently",
+           "After every emergency change is deployed",
+           "Within one month following a major incident"],
+ opts_zh:["服務環境發生重大變更後",
+           "頻繁地",
+           "每次緊急變更部署後",
+           "重大事故發生後一個月內"],
+ ans:0,
+ exp_zh:"依第 8.7.2 條：服務持續計畫應在服務環境發生重大變更後重新測試（re-tested after major changes to the service environment）。選項 b「頻繁地」過於模糊；選項 c 和 d 標準中未有此要求。",
+ exp_en:"Per clause 8.7.2: Service continuity plans shall be re-tested after major changes to the service environment.",
+ src:"§ 8.7.2"},
+{id:"O30",
+ q_en:"The definition of which term includes the words 'an event that has not yet impacted the service to a customer'?",
+ q_zh:"哪個術語的定義包含「尚未影響到對客戶服務的事件」這些詞語？",
+ opts_en:["Service request","Incident","Problem","Known error"],
+ opts_zh:["服務請求","事故","問題","已知錯誤"],
+ ans:1,
+ exp_zh:"依第 3.2.5 條：事故（Incident）定義為：服務意外中斷、服務品質下降，或「尚未影響到對客戶（3.2.3）或使用者（3.2.28）服務的事件」。這個「潛在事故」的概念是 20000-1 事故定義的重要組成部分，也是與一般理解最容易混淆的地方。",
+ exp_en:"Per clause 3.2.5: Incident is defined as including 'an event that has not yet impacted the service to the customer or user' — a potential incident.",
+ src:"§ 3.2.5"},
+{id:"O31",
+ q_en:"An organization is due for surveillance audit. Previous audit found nonconformity in resolution/fulfilment. Improvements made. Organization expanded to 3 new countries affecting business relationship procedures. Internal audit of business relationship process conducted. Which statement describes what could be EXCLUDED from the surveillance audit?",
+ q_zh:"組織即將進行監視稽核。上次稽核在解決與完成流程中發現不符合。已進行改善。組織擴展到 3 個新國家，影響了營運關係程序。最近對營運關係流程進行了內部稽核。哪個陳述描述了可以從監視稽核中排除的內容？",
+ opts_en:["The records of the internal audit of the business relationship process",
+           "The improvements made to the resolution and fulfilment processes since the last surveillance audit",
+           "A visit to each of the three countries to assess the use of the business relationship procedures",
+           "The record of the management review meetings"],
+ opts_zh:["營運關係流程的內部稽核記錄",
+           "自上次監視稽核以來對解決與完成流程所做的改善",
+           "訪問三個新國家中的每一個，以評估營運關係程序的使用情況",
+           "管理審查會議的記錄"],
+ ans:2,
+ exp_zh:"依官方 Rationale（補充參考文件 7.2）：監視稽核是相對簡短的稽核，通常聚焦於重大變更領域和前次稽核的弱點，並抽樣流程和地點。  • A（應納入）：營運關係程序已發生變更，因此這是重點領域。內部稽核的業務關係流程記錄有助於識別任何不符合事項。 • B（應納入）：前次稽核的解決與完成流程不符合事項需要確認改善情況是否已解決。 • C（可排除）：監視稽核通常抽樣流程和地點，不需要訪問所有新地點。 • D（應納入）：管理審查會議記錄將提供如何管理業務關係程序變更的證據。",
+ exp_en:"Per Rationale, supplementary ref. 7.2: Surveillance audit is a brief audit sampling processes and locations. A, B, D should all be included (BR changes, previous NC improvements, management review records). C (visiting all 3 new countries) can be excluded — sampling is sufficient, no requirement to visit every new location.",
+ src:"APMG 認證架構；官方 Rationale Q31"},
+{id:"O32",
+ q_en:"During an internal audit, service reports describe current performance but lacked historical information. How would this finding be classified?",
+ q_zh:"在內部稽核中，發現服務報告描述了當前績效但缺乏歷史資訊。這個發現應如何分類？",
+ opts_en:["A nonconformity against ISO/IEC 20000-1",
+           "Conformant with ISO/IEC 20000-1; no further comment required",
+           "Conformant with ISO/IEC 20000-1 but an area for potential improvement (an observation)",
+           "Out of scope for an ISO/IEC 20000 assessment and therefore NOT relevant"],
+ opts_zh:["對 ISO/IEC 20000-1 的不符合事項",
+           "符合 ISO/IEC 20000-1；無需進一步說明",
+           "符合 ISO/IEC 20000-1 但有改善空間（一項觀察）",
+           "超出 ISO/IEC 20000 評估範圍，因此不相關"],
+ ans:0,
+ exp_zh:"依第 9.4 條：服務報告應包含趨勢（Service reporting shall include trends）。趨勢資訊需要歷史資料才能產生。缺乏歷史資訊意味著服務報告無法包含趨勢，直接違反第 9.4 條的「shall」要求，構成不符合事項。",
+ exp_en:"Per clause 9.4: Service reporting shall include trends. Trends require historical data. Lacking historical information means no trends — a direct violation of the 'shall' requirement.",
+ src:"§ 9.4"},
+{id:"O33",
+ q_en:"Which is a correct statement about the use of technology and tools to achieve and maintain certification?",
+ q_zh:"以下哪項是關於使用技術和工具來取得和維持認證的正確陳述？",
+ opts_en:["Any tools used shall be listed on the APMG catalogue of approved tools",
+           "The technology and tools being used shall be assessed during audits",
+           "The use of technology and tools is mandatory",
+           "The data reported from the tools can be used to provide evidence for audits"],
+ opts_zh:["使用的任何工具都應列在 APMG 核准工具目錄中",
+           "稽核期間應評估所使用的技術和工具",
+           "使用技術和工具是強制性的",
+           "從工具報告的數據可用於提供稽核證據"],
+ ans:3,
+ exp_zh:"ISO 20000-1 不要求使用特定工具或維護核准工具目錄。使用技術和工具不是強制性的。但工具產生的數據（如 ITSM 系統的事故記錄、SLA 報告等）可以作為稽核證據使用。稽核員評估的是流程符合性，而非工具本身。",
+ exp_en:"ISO 20000-1 does not mandate specific tools or an approved catalogue. Tool-generated data (incident records, SLA reports, etc.) can serve as audit evidence.",
+ src:"ISO 20000-1:2018 工具使用原則"},
+{id:"O34",
+ q_en:"What is the definition of a configuration item (CI)?",
+ q_zh:"組態項目（CI）的定義是什麼？",
+ opts_en:["An entity that has potential value",
+           "A document stating results achieved",
+           "A problem that has an identified root cause",
+           "An element that needs to be controlled"],
+ opts_zh:["具有潛在價值的實體",
+           "記載結果達成的文件",
+           "已識別根本原因的問題",
+           "需要控制的元件"],
+ ans:3,
+ exp_zh:"CI（3.2.2）定義為：為了提供單一服務或多個服務而需要控制的元件（element that needs to be controlled in order to deliver a service or services）。選項 a 是資產（3.2.1）的定義；選項 b 是記錄（3.2.12）的定義；選項 c 是已知錯誤（3.2.9）的定義。",
+ exp_en:"CI (3.2.2): element that needs to be controlled to deliver services. Option a = Asset; b = Record; c = Known error.",
+ src:"§ 3.2.2"},
+{id:"O35",
+ q_en:"Identify the missing words: [?] information shall be recorded to a level of detail appropriate to the criticality and type of services.",
+ q_zh:"識別缺少的詞語：[?] 資訊應記錄到與服務的關鍵性和類型相稱的詳細程度。",
+ opts_en:["Configuration","Service","Asset","Incident"],
+ opts_zh:["組態","服務","資產","事故"],
+ ans:0,
+ exp_zh:"依第 8.2.6 條原文：「Configuration information shall be recorded to a level of detail appropriate to the criticality and type of services.」（組態資訊應記錄到與服務的關鍵性和類型相稱的詳細程度。）",
+ exp_en:"Per clause 8.2.6: 'Configuration information shall be recorded to a level of detail appropriate to the criticality and type of services.'",
+ src:"§ 8.2.6"},
+{id:"O36",
+ q_en:"Identify the missing words: The identification of an unsuccessful release must include measurements of [?] during the period following its deployment.",
+ q_zh:"識別缺少的詞語：識別失敗發行版本必須包含部署後一段時間內的 [?] 量測。",
+ opts_en:["complaints raised by the customer",
+           "problems related to the release",
+           "incidents reported",
+           "technical problems reported"],
+ opts_zh:["客戶提出的投訴",
+           "與發行版本相關的問題",
+           "報告的事故",
+           "報告的技術問題"],
+ ans:2,
+ exp_zh:"依第 8.5.3 條原文：「Measurements shall include incidents related to a release in the period following deployment of a release.」（量測應包含發行版本部署後一段時間內與發行版本相關的事故。）這是標準的原文，答案是「incidents reported」（報告的事故）。",
+ exp_en:"Per clause 8.5.3: 'Measurements shall include incidents related to a release in the period following deployment of a release.'",
+ src:"§ 8.5.3"},
+{id:"O37",
+ q_en:"Which is a purpose of budgeting for service costs?",
+ q_zh:"為服務成本編列預算的目的是什麼？",
+ opts_en:["Improve the service management processes","Reduce overall service costs","To agree service provider organization charges","Enable decision-making for services delivered"],
+ opts_zh:["改善服務管理流程","降低整體服務成本","議定服務提供者組織的收費","為交付的服務提供決策支援"],
+ ans:3,
+ exp_zh:"依第 8.4.1 條：成本費用應編入預算以便對服務進行有效的財務控管和決策（to enable effective financial control and decision-making for services）。注意：標準備註明確指出預算和會計不包括收費（charging），所以選項 c 不正確。",
+ exp_en:"Per clause 8.4.1: Costs shall be budgeted to enable effective financial control and decision-making for services. Note: budgeting and accounting excludes charging.",
+ src:"§ 8.4.1"},
+{id:"O38",
+ q_en:"Audit finding: A release was deployed without taking a CI baseline first. Proposed action: include instructions to reverse the deployment if a baseline has not been taken. Which is a correct description?",
+ q_zh:"稽核發現：一個發行版本在未先建立 CI 基準的情況下部署。建議措施：在流程中加入若未建立基準則撤銷部署的指引。哪項描述最正確？",
+ opts_en:["A nonconformity with a suitable proposed action",
+           "A nonconformity with an unsuitable proposed action",
+           "An observation with a suitable proposed action",
+           "An observation with an unsuitable proposed action"],
+ opts_zh:["不符合事項，建議措施適當",
+           "不符合事項，建議措施不適當",
+           "觀察事項，建議措施適當",
+           "觀察事項，建議措施不適當"],
+ ans:1,
+ exp_zh:"依官方 Rationale 第 38 題及第 8.5.3 條：  稽核發現分類：部署前未建立 CI 基準是對第 8.5.3 條「shall」要求的直接違反，因此是「不符合事項（nonconformity）」，而非觀察（選項 c、d 錯誤）。  建議措施評估：「在流程中加入若未建立基準則撤銷部署的指引」是不適當的（unsuitable）。原因：撤銷部署不是標準的特定要求，且只有在發行版本不成功時才考慮撤銷。未建立基準並不等於發行版本失敗。正確的矯正措施應是要求在部署前建立基準，而非允許在未建立基準的情況下部署然後再撤銷。  因此答案是 B：不符合事項 + 不適當的建議措施。",
+ exp_en:"Per Rationale 8.5.3: Not taking a CI baseline before deployment violates the 'shall' → nonconformity (eliminates c, d). The proposed action (reverse deployment if no baseline) is unsuitable — reversing is only considered if the release is unsuccessful, and not having a baseline doesn't mean the release failed. Correct action should require taking a baseline BEFORE deployment.",
+ src:"§ 8.5.3；官方 Rationale Q38"},
+{id:"O39",
+ q_en:"Which activity does NOT serve as acceptable evidence of top management commitment to meet the Leadership requirements?",
+ q_zh:"以下哪項活動「不是」最高管理階層承諾符合領導要求的可接受證據？",
+ opts_en:["Commitment to continual improvement of the SMS and its services",
+           "Communication of the service management policy to staff",
+           "Reviews of supplier performance against service targets",
+           "Assignment of responsibility and authority for ensuring that the SMS conforms to requirements"],
+ opts_zh:["承諾持續改善 SMS 及其服務",
+           "向員工傳達服務管理政策",
+           "審查供應商對服務目標的績效",
+           "指派確保 SMS 符合要求的責任和權限"],
+ ans:2,
+ exp_zh:"依官方 Rationale 第 39 題及第 5 章和 8.3.4 條：  • A（可接受的證據）：對 SMS 和服務的持續改善承諾 — 符合第 5.2.1 條領導/政策要求。 • B（可接受的證據）：向員工傳達服務管理政策 — 符合第 5.2.1 條領導/政策要求。 • C（不可接受）：審查供應商對服務目標的績效 — 這是供應商管理流程（8.3.4）的要求，雖然有潛在用途，但不是第 5 章領導要求中已定義的項目，不作為最高管理階層領導承諾的證據。 • D（可接受的證據）：指派確保 SMS 符合要求的責任和權限 — 符合第 5.3 條組織角色、責任和權限的要求。",
+ exp_en:"Per Rationale § 5 & 8.3.4: A is acceptable (5.2.1 policy commitment). B is acceptable (5.2.1 communication). D is acceptable (5.3 roles and authorities). C is NOT acceptable — reviewing supplier performance is a supplier management requirement (8.3.4), not a defined Leadership requirement under Clause 5.",
+ src:"§ 5.1, 5.2.1, 5.3, 8.3.4；官方 Rationale Q39"},
+{id:"O40",
+ q_en:"Identify the missing words: The service provider organization is required to maintain a [?] which will contain, amongst other things, the dependencies between services.",
+ q_zh:"識別缺少的詞語：服務提供者組織需要維持一個 [?]，其中將包含（除其他事項外）服務之間的相依性。",
+ opts_en:["configuration baseline","service catalogue","release policy","service continuity plan"],
+ opts_zh:["組態基準","服務目錄","發行政策","服務持續計畫"],
+ ans:1,
+ exp_zh:"依第 8.2.4 條：服務目錄應涵蓋足夠資訊讓組織、客戶、使用者和其他關注方了解服務、其預期結果和服務間相依關係（dependencies between the services）。服務目錄是唯一明確包含服務間相依性資訊的文件。",
+ exp_en:"Per clause 8.2.4: The service catalogue shall include information to describe the services, their intended outcomes and dependencies between the services.",
+ src:"§ 8.2.4"}
+];
+const QS=[
+// ── 術語定義 1-20 ──────────────────────────────────────
+{id:1,cat:"術語定義",q:"「服務（Service）」的正確定義是？",opts:["A. 組織提供給客戶的有形產品","B. 透過協助客戶期望結果的達成，為客戶遞送價值的方法","C. 組織與客戶之間的書面協議","D. IT 基礎建設的技術規格"],ans:1,exp:"服務（3.2.15）定義為：透過協助客戶期望結果的達成，來為客戶遞送價值的方法。服務通常是無形的。",src:"§ 3.2.15"},
+{id:2,cat:"術語定義",q:"「事故（Incident）」的標準定義包含哪三種情況？",opts:["A. 服務意外中斷、服務品質下降、或尚未影響服務的事件","B. 系統當機、資安漏洞、使用者投訴","C. 硬體故障、軟體錯誤、網路中斷","D. P1 事故、P2 事故、P3 事故"],ans:0,exp:"事故（3.2.5）定義為：服務意外中斷、服務品質下降，或尚未影響到對客戶（3.2.3）或使用者（3.2.28）服務的事件（潛在事故）。",src:"§ 3.2.5"},
+{id:3,cat:"術語定義",q:"「問題（Problem）」與「事故（Incident）」最關鍵的差別是什麼？",opts:["A. 問題影響範圍較廣","B. 問題是一個或多個事故的根本原因","C. 問題由供應商處理，事故由服務台處理","D. 問題必須升級，事故不需要"],ans:1,exp:"問題（3.2.10）定義為：一個或多個實際或潛在事故的根本原因（cause）。事故（3.2.5）是服務中斷的現象；問題是這些現象背後的根因。",src:"§ 3.2.10, 3.2.5"},
+{id:4,cat:"術語定義",q:"「已知錯誤（Known Error）」的正確定義是什麼？",opts:["A. 已記錄但未分配負責人的事故","B. 已識別根本原因或已有減少/消除衝擊方法的問題","C. 超過 SLA 時限的服務請求","D. 已通知客戶的重大事故"],ans:1,exp:"已知錯誤（3.2.9）定義為：已識別根本原因的問題（3.2.10），或已有減少或消除對服務衝擊方法的問題。是問題管理的輸出之一。",src:"§ 3.2.9"},
+{id:5,cat:"術語定義",q:"依第 8.3.3 條，SLA 必須包含哪三個要素？",opts:["A. 服務等級目標、工作負荷限制、例外情形","B. 服務清單、供應商條款、預算明細","C. 風險矩陣、矯正措施、稽核計畫","D. 組態項目清單、資源計畫、培訓計畫"],ans:0,exp:"依第 8.3.3 條：SLA 應包含服務等級目標（service level targets）、工作負荷限制（workload limits）和例外情形（exceptions）。",src:"§ 8.3.3"},
+{id:6,cat:"術語定義",q:"「組態項目（CI）」的定義是什麼？依第 8.2.6 條，服務應被分類為什麼？",opts:["A. CI 是對組織有價值的資產；服務不需要納入 CI","B. CI 是為了提供服務而需要控制的元件；服務應被分類為 CI","C. CI 是供應商提供的技術元件；服務獨立管理","D. CI 是文件化資訊；服務是另一類型的 CI"],ans:1,exp:"組態項目（3.2.2）：為了提供服務而需要控制的元件。第 8.2.6 條明確要求：服務應歸類至組態項目內（Services shall be classified as CIs）。",src:"§ 3.2.2, 8.2.6"},
+{id:7,cat:"術語定義",q:"「外部供應商」與「內部供應商」最主要的差別是什麼？",opts:["A. 外部需要正式契約，內部只需口頭協議","B. 外部是組織外部的另一方；內部是較大組織在 SMS 範圍外的一部分","C. 外部必須通過 ISO 20000 認證","D. 外部只提供技術服務"],ans:1,exp:"外部供應商（3.2.4）是組織外部的另一方，以契約參與服務生命週期。內部供應商（3.2.8）是較大組織在 SMS 範圍外的一部分，雙方同屬一大型組織，使用文件化協議而非契約。",src:"§ 3.2.4, 3.2.8"},
+{id:8,cat:"術語定義",q:"「服務請求（Service Request）」不包含以下哪一項？",opts:["A. 請求提供資訊","B. 請求技術建議","C. 報告服務意外中斷","D. 請求預先核准的變更"],ans:2,exp:"服務請求（3.2.25）是對資訊、建議、存取服務或預先核准變更的請求。報告服務意外中斷屬於事故（3.2.5）的範疇，不是服務請求。",src:"§ 3.2.25"},
+{id:9,cat:"術語定義",q:"「服務可用性（Service Availability）」的正確定義是什麼？",opts:["A. 服務在過去 12 個月無中斷的總天數","B. 服務在約定的時間或時間區間內履行其所需功能的能力","C. 服務從故障到恢復所需的平均時間","D. 客戶對服務品質的主觀評分"],ans:1,exp:"服務可用性（3.2.16）：服務或服務元件在約定的時間或時間區間內履行其所需功能的能力。可以用實際可用時間與約定時間的比率或百分比表示。",src:"§ 3.2.16"},
+{id:10,cat:"術語定義",q:"「服務轉移（Transition）」的定義是什麼？",opts:["A. 將服務升級到新版本","B. 將新增或變更的服務移入或移出正式環境所涉及的活動","C. 將服務從一個供應商轉移到另一個","D. 將服務管理責任轉移給客戶"],ans:1,exp:"轉移（3.2.27）：將新增或變更的服務（3.2.15）移入或移出正式環境所涉及的活動。包含「移入」（上線）和「移出」（下線）兩個方向。",src:"§ 3.2.27"},
+{id:11,cat:"術語定義",q:"「服務持續性（Service Continuity）」的定義是什麼？",opts:["A. 服務每月的可用時間百分比","B. 能夠不間斷地提供服務，或按照協議提供一致可用性的能力","C. 在事故發生後快速恢復服務","D. 維持 SLA 達成率的能力"],ans:1,exp:"服務持續性（3.2.19）：能夠不間斷地提供服務（3.2.15）的能力，或者按照協議提供一致的可用性。服務持續性管理可以是業務持續性管理的子集。",src:"§ 3.2.19"},
+{id:12,cat:"術語定義",q:"「服務目錄（Service Catalogue）」的定義是什麼？",opts:["A. IT 設備和軟體清單","B. 組織向客戶提供服務的文件化資訊","C. 供應商服務報價清單","D. 服務等級協議的合訂本"],ans:1,exp:"服務目錄（3.2.17）：組織向客戶提供服務的文件化資訊。第 8.2.4 條要求建立並維持一個或多個服務目錄，並向客戶、使用者和其他關注方提供存取適當部分。",src:"§ 3.2.17"},
+{id:13,cat:"術語定義",q:"「資產（Asset）」與「組態項目（CI）」的關係，哪項描述最準確？",opts:["A. 兩者完全相同","B. 資產可以是 CI，但某些 CI 不是資產","C. 所有 CI 都是資產","D. 資產是 CI 的上位概念"],ans:1,exp:"資產（3.2.1）備註 4：資產也可以是組態項目（3.2.2），但某些組態項目不是資產。例如服務本身是 CI 但不一定是傳統意義上的資產。",src:"§ 3.2.1 Note 4"},
+{id:14,cat:"術語定義",q:"「矯正措施（Corrective Action）」的完整定義包含哪兩個面向？",opts:["A. 修復已發生故障的行動","B. 消除已偵測不符合或其他非所欲情況的原因，或降低其再發生可能性之行動","C. 預防潛在問題的行動","D. 向客戶補償的行動"],ans:1,exp:"矯正措施（3.1.5）：消除已偵測不符合（3.1.12）或其他非所欲情況的原因，或降低其再發生可能性之行動。注意包含「消除原因」和「降低再發可能性」兩個面向。",src:"§ 3.1.5"},
+{id:15,cat:"術語定義",q:"「服務元件（Service Component）」的定義是什麼？",opts:["A. 服務的完整描述","B. 服務的一部分，當與其他元素結合時將提供完整服務","C. 只指軟體模組","D. 服務的成本組成"],ans:1,exp:"服務元件（3.2.18）：服務（3.2.15）的一部分，當與其他元素結合使用時，將提供完整的服務。範例：基礎建設、應用程序、文件、許可證、資訊、資源、支援服務。",src:"§ 3.2.18"},
+{id:16,cat:"術語定義",q:"「關注方（Interested Party）」的定義範圍是什麼？",opts:["A. 只指組織的客戶","B. 可能影響或受影響，或認為自己受到與 SMS 或服務相關活動或決定影響的個人或組織","C. 只指組織的股東","D. 只指組織的員工"],ans:1,exp:"關注方（3.1.8）：可能影響或受影響，或認為自己受到與 SMS（3.2.23）或服務（3.2.15）相關活動或決定影響的個人或組織。可以是內部或外部。",src:"§ 3.1.8"},
+{id:17,cat:"術語定義",q:"「持續改善（Continual Improvement）」的定義中，哪個詞語最關鍵？",opts:["A. 大規模","B. 重複執行（recurring）","C. 一次性","D. 強制性"],ans:1,exp:"持續改善（3.1.4）：為增進績效（3.1.16）而重複執行（recurring）的活動。「重複執行」是關鍵，強調這是持續性的活動而非一次性改善。",src:"§ 3.1.4"},
+{id:18,cat:"術語定義",q:"「風險（Risk）」在 ISO 20000-1 中如何定義？",opts:["A. 可能發生的負面事件","B. 不確定性的影響","C. 損失的概率乘以衝擊","D. 威脅與脆弱性的組合"],ans:1,exp:"風險（3.1.20）：不確定性的影響（effect of uncertainty）。效果可以是正面或負面的。這是 Annex SL 的通用定義，適用於所有 ISO 管理系統標準。",src:"§ 3.1.20"},
+{id:19,cat:"術語定義",q:"「發行版本（Release）」的定義是什麼？",opts:["A. 軟體的版本號碼","B. 一個或多個新增或變更的服務或服務元件的集合，部署到正式環境並完成一個或多個變更結果","C. 任何已核准的系統更新","D. 已排程的維護作業"],ans:1,exp:"發行版本（3.2.13）：一個或多個新增或變更的服務（3.2.15）或服務元件（3.2.18）的集合，部署到正式環境，且完成一個或多個變更結果。",src:"§ 3.2.13"},
+{id:20,cat:"術語定義",q:"「服務管理系統（SMS）」的備註指出其包含哪些核心要素？",opts:["A. 客戶清單、SLA、稽核報告","B. 服務管理政策、目標、計畫、流程及文件化資訊與資源","C. 硬體清冊、軟體授權、人力計畫","D. 風險登錄冊、矯正措施、供應商清單"],ans:1,exp:"SMS（3.2.23）備註 1：SMS 包含服務管理政策、目標、計畫、流程，以及規劃、設計、轉移所需的文件化資訊和資源，以滿足標準要求。",src:"§ 3.2.23"},
+
+// ── 標準範圍與應用 21-35 ──────────────────────────────
+{id:21,cat:"標準範圍與應用",q:"ISO/IEC 20000-1:2018 適用於哪些組織？",opts:["A. 只適用於大型跨國企業","B. 只適用於外部 IT 服務提供商","C. 所有組織，無論形態、規模或服務性質","D. 只適用於已通過 ISO 9001 的組織"],ans:2,exp:"依第 1.2 條：所有要求都是通用的，適用於所有組織，無論其形態、規模或交付之服務的性質。",src:"§ 1.2"},
+{id:22,cat:"標準範圍與應用",q:"在何種情況下，組織「無法」展現對 ISO 20000-1 的符合性？",opts:["A. 組織規模太小","B. 其他方於組織 SMS 範圍內提供或運作所有服務、服務元件或流程","C. 同時導入 ISO 27001","D. 委外超過 50% 的 IT 服務"],ans:1,exp:"依第 1.2 條：如果其他團體於組織之 SMS 範圍內提供或運作所有服務、服務元件或流程，則組織無法完全展現符合性。",src:"§ 1.2"},
+{id:23,cat:"標準範圍與應用",q:"SMS 範圍的定義最少應包含哪些資訊？",opts:["A. 組織的地理位置和員工人數","B. 服務清單及管理和提供服務的組織名稱","C. 所有供應商的名稱和契約金額","D. 服務等級目標和年度預算"],ans:1,exp:"依第 4.3 條：SMS 範圍的定義應包含範圍內的服務以及管理和提供服務組織的名稱。",src:"§ 4.3"},
+{id:24,cat:"標準範圍與應用",q:"關於條款 4 至 10，組織宣稱符合本標準時，這些條款可以排除嗎？",opts:["A. 可以排除不適用的條款","B. 不得排除任何條款","C. 小型組織可排除第 8 章","D. 已有 ISO 9001 的組織可排除第 9 章"],ans:1,exp:"依第 1.2 條：當組織宣稱符合本標準時，不論組織性質如何，條款 4 至 10 的所有要求皆不得排除。",src:"§ 1.2"},
+{id:25,cat:"標準範圍與應用",q:"APMG ISO/IEC 20000 Auditor 考試的格式和通過標準為何？",opts:["A. 開卷，80 題，通過門檻 50%","B. 閉卷，40 題選擇題，答對 26 題（65%）通過，1 小時","C. 開卷，40 題，65% 通過，2 小時","D. 閉卷，60 題，通過門檻 70%"],ans:1,exp:"APMG ISO/IEC 20000 Auditor 考試：閉卷（Closed Book）、40 道選擇題、需答對 26 題（65%）通過、考試時間 1 小時。注意與 ISO 27001 Auditor（開卷）不同。",src:"APMG 官方資訊"},
+{id:26,cat:"標準範圍與應用",q:"ISO/IEC 20000-1:2018 第 1.1 條說明，本標準規定的要求涵蓋哪五項服務活動？",opts:["A. 只有服務交付","B. 服務的規劃、設計、轉移、交付和改善","C. 只有服務規劃和設計","D. 服務設計、測試、部署、運作、退場"],ans:1,exp:"依第 1.1 條：本標準規定的要求包括服務的規劃、設計、轉移、交付和改善（planning, design, transition, delivery and improvement），以滿足服務要求和交付價值。",src:"§ 1.1"},
+{id:27,cat:"標準範圍與應用",q:"ISO/IEC 20000-3 在稽核和認證過程中的主要用途是什麼？",opts:["A. 強制性的附加認證要求","B. 提供 SMS 範圍定義和適用性的指導綱要","C. 規範稽核員職業道德","D. 定義服務管理最佳實踐"],ans:1,exp:"ISO/IEC 20000-3 提供 SMS 範圍定義的指導綱要，對於解決範圍界定問題和評估認證資格非常重要（見 4.3 條備註 1）。",src:"§ 4.3 Note 1"},
+{id:28,cat:"標準範圍與應用",q:"ISO/IEC 20000-2 在稽核場景中的定位是什麼？",opts:["A. 認證的強制要求","B. 行為準則（Code of Practice），提供最佳實踐建議，幫助理解 20000-1 要求的意圖","C. 完全取代 20000-1 作為稽核依據","D. 只適用於第三方認證稽核"],ans:1,exp:"ISO/IEC 20000-2 是服務管理的行為準則（Code of Practice），提供最佳實踐建議（非強制要求）。在稽核中可幫助理解 20000-1 要求的意圖，但稽核的正式依據是 20000-1。",src:"ISO/IEC 20000-2:2019"},
+{id:29,cat:"標準範圍與應用",q:"組織展現 SMS 條款 4 和 5 的符合性，誰必須親自展現？",opts:["A. 可由外部顧問代表","B. 組織本身（但可由其他團體協助，例如代為執行內部稽核）","C. 必須由認證機構驗證","D. 可完全委託外部顧問"],ans:1,exp:"依第 1.2 條：組織本身應展現條款 4 和 5 的符合性。然而，組織可由其他團體協助，例如代為執行內部稽核或協助 SMS 籌備。",src:"§ 1.2"},
+{id:30,cat:"標準範圍與應用",q:"某組織的 SMS 範圍聲明只寫「IT 部門的服務」，沒有列出具體服務名稱。稽核員應如何處置？",opts:["A. 接受，IT 部門的服務是常識","B. 記錄為不符合，4.3 條要求範圍定義應包含範圍內的服務","C. 建議下次審查時補充","D. 視為改善機會"],ans:1,exp:"依第 4.3 條：SMS 範圍的定義應包含範圍內的服務。僅寫「IT 部門的服務」不符合明確列出服務的要求，應記錄為不符合事項。",src:"§ 4.3"},
+{id:31,cat:"標準範圍與應用",q:"ISO/IEC 20000-1:2018 關於「規範性引用標準」的說明是什麼？",opts:["A. 引用了 ISO 19011","B. 引用了 ISO/IEC 27001","C. 本標準無其他引用標準","D. 引用了 ISO 9001"],ans:2,exp:"第 2 條明確指出：本標準無其他引用標準（There are no normative references in this document）。20000-1 是獨立完整的標準。",src:"§ 2"},
+{id:32,cat:"標準範圍與應用",q:"ISO/IEC 20000-1 中，委外給外部組織的功能或流程，其 SMS 範圍關係是什麼？",opts:["A. 委外流程自動排除在 SMS 範圍外","B. 雖外部組織不在 SMS 範圍內，但外包的功能或流程仍在 SMS 範圍內","C. 委外流程只在客戶要求時才納入 SMS","D. 委外後組織不再負責"],ans:1,exp:"依第 3.1.15 條備註 1：雖外部組織不在 SMS（3.2.23）的範圍內，但外包的功能或流程也算在 SMS 的範圍內。組織對委外流程仍有管控責任。",src:"§ 3.1.15 Note 1"},
+{id:33,cat:"標準範圍與應用",q:"參加 APMG ISO/IEC 20000 Auditor 課程的最低資格要求是什麼？",opts:["A. 無特殊要求，任何人均可參加","B. 在 IT 環境中有至少三年稽核經驗","C. 必須持有 APMG Foundation 證書","D. 必須持有 ISO 9001 Lead Auditor 資格"],ans:1,exp:"APMG ISO/IEC 20000 Auditor 課程要求：在 IT 環境中有至少三年的稽核經驗（第三方或內部稽核員均可），且必須先完成 APMG 認可的訓練課程才能參加考試。",src:"APMG 課程要求"},
+{id:34,cat:"標準範圍與應用",q:"ISO/IEC 20000 認證架構中，哪個機構負責對組織進行正式認證稽核？",opts:["A. APMG International 直接稽核","B. APMG 指定的登記認證機構（RCB）","C. ISO 組織直接派遣稽核員","D. 任何持有 APMG Auditor 資格的個人"],ans:1,exp:"組織認證由 APMG 指定的登記認證機構（Registered Certification Body，RCB）執行。APMG 本身是認可機構，不直接執行組織認證稽核。",src:"APMG 認證架構"},
+{id:35,cat:"標準範圍與應用",q:"依第 4.4 條，組織建立 SMS 的完整要求是什麼？",opts:["A. 只需建立 SMS","B. 應建立、實作、維持和持續改善 SMS，包括所需流程及其相互作用","C. 只需維持現有 SMS","D. 只需持續改善 SMS"],ans:1,exp:"依第 4.4 條：組織應根據本標準的要求事項建立、實作、維持和持續改善服務管理系統，包括所需的流程及其相互作用。這四個動詞是標準的核心要求。",src:"§ 4.4"},
+
+// ── 組織全景與規劃 36-55 ──────────────────────────────
+{id:36,cat:"組織全景與規劃",q:"第 4.1 條所指的「議題（issues）」可以是什麼性質？",opts:["A. 只能是負面的風險因素","B. 只能是外部環境的威脅","C. 可以是具有正面或負面影響的因素","D. 只限於法律法規要求"],ans:2,exp:"依第 4.1 條備註：「議題」一詞可能是具有正面或負面影響的因素。這些是組織在向客戶提供品質服務能力範圍內的重要因素。",src:"§ 4.1 Note"},
+{id:37,cat:"組織全景與規劃",q:"第 4.2 條要求組織決定哪兩件事？",opts:["A. 服務目錄和服務等級目標","B. 與 SMS 和服務相關的關注方，以及這些關注方的相關要求","C. SMS 範圍和服務管理政策","D. 風險評估方法論和風險接受準則"],ans:1,exp:"依第 4.2 條：組織應決定：a) 與 SMS 和服務相關的關注方；b) 這些關注方的相關要求（可包括服務、績效、法律法規及契約義務）。",src:"§ 4.2"},
+{id:38,cat:"組織全景與規劃",q:"服務管理計畫（Service Management Plan）是哪個條款的要求？應包含哪些主要面向？",opts:["A. 第 5.2 條；服務管理政策和目標","B. 第 6.3 條；服務清單、義務、授權責任、資源、技術、有效性量測方式等","C. 第 7.5 條；文件化資訊清單","D. 第 8.1 條；流程績效準則"],ans:1,exp:"服務管理計畫是第 6.3 條的要求，應包含：a)服務清單、b)已知限制、c)義務、d)授權責任、e)資源、f)與其他方合作方式、g)支援技術、h)有效性量測方式。",src:"§ 6.3"},
+{id:39,cat:"組織全景與規劃",q:"服務管理目標依第 6.2.1 條應符合哪些特性？",opts:["A. 與政策一致、可量測、可監控、被傳達、適時更新","B. 每年更新並取得客戶書面確認","C. 由最高管理階層每季審查並文件化","D. 必須與 ISO 9001 品質目標一致"],ans:0,exp:"依第 6.2.1 條：服務管理目標應：a) 與政策一致；b) 可量測；c) 考量適用要求；d) 可監控；e) 被傳達；f) 於適當時更新。並應保留相關文件化資訊。",src:"§ 6.2.1"},
+{id:40,cat:"組織全景與規劃",q:"第 6.1.2 條要求組織文件化哪三類風險？",opts:["A. 與組織、不符合服務要求、其他方參與服務生命週期相關的風險","B. 只有外部風險","C. 只有資訊安全風險","D. 只有財務和法律風險"],ans:0,exp:"依第 6.1.2 a) 條：應文件化與以下相關的風險：1) 組織；2) 不符合服務要求；3) 其他方在服務生命週期中的參與。另需包含：b) 對客戶的衝擊；c) 風險接受準則；d) 風險管理作法。",src:"§ 6.1.2"},
+{id:41,cat:"組織全景與規劃",q:"第 6.2.2 條（規劃達成目標）要求組織決定哪五個要素？",opts:["A. 待辦事項、所需資源、負責人員、完成時間、結果評估方式","B. 只需決定負責人員和完成時間","C. 只需決定預算和時程","D. 只需決定目標值"],ans:0,exp:"依第 6.2.2 條：在規劃如何達成服務管理目標時，組織應決定：a) 待辦事項；b) 所需資源；c) 負責人員；d) 完成時間；e) 結果之評估方式。",src:"§ 6.2.2"},
+{id:42,cat:"組織全景與規劃",q:"第 8.1 條（運作規劃與控制）對委外流程有何要求？",opts:["A. 委外流程不需要控制","B. 組織應確保委外流程受到控制（參照 8.2.3）","C. 委外流程的控制責任完全轉移供應商","D. 只有 IT 核心流程才需控制"],ans:1,exp:"依第 8.1 條：組織應確保委外流程受到控制（The organization shall ensure that outsourced processes are controlled，參照 8.2.3）。結合 8.2.3.1 的可歸責性要求。",src:"§ 8.1"},
+{id:43,cat:"組織全景與規劃",q:"稽核員發現服務管理計畫中的服務清單與服務目錄不一致（計畫有 8 項，目錄只有 6 項）。這反映什麼問題？",opts:["A. 可接受，因為兩份文件目的不同","B. 文件化資訊控制缺失，可能違反 6.3 a) 和 8.2.4 的一致性要求","C. 只需更新服務目錄即可","D. 只是格式差異，不構成不符合"],ans:1,exp:"服務管理計畫（6.3）的服務清單和服務目錄（8.2.4）應保持一致。不一致反映文件化資訊控制（7.5.3）的缺失，且服務目錄未涵蓋所有服務，可能違反 8.2.4 的要求。",src:"§ 6.3, 7.5.3, 8.2.4"},
+{id:44,cat:"組織全景與規劃",q:"第 6.3 條的服務管理計畫應如何指出義務（obligations）？",opts:["A. 只需列出法律要求","B. 應包含相關政策、標準、法令、法規和契約義務，及其如何適用於 SMS 和服務","C. 只需列出契約義務","D. 只需列出客戶要求"],ans:1,exp:"依第 6.3 c) 條：計畫應包含相關政策、標準、法令、法規和契約義務（obligations such as relevant policies, standards, legal, regulatory and contractual requirements），及其如何適用於 SMS 和服務。",src:"§ 6.3 c)"},
+{id:45,cat:"組織全景與規劃",q:"ISO 20000-1 的風險管理要求與 ISO/IEC 27001 最主要的差異是什麼？",opts:["A. 20000 要求更嚴格的風險評估","B. 27001 要求嚴格的風險評鑑方法論和適用性聲明（SoA）；20000 對風險管理方法更有彈性","C. 兩者完全相同","D. 20000 要求每季進行風險評估"],ans:1,exp:"27001 第 6.1.2 條要求嚴格的風險評鑑方法論和 SoA；20000 的第 6.1 條對風險管理方法更有彈性，沒有規定特定方法論，也不需要 SoA。這是從 27001 轉換到 20000 稽核員最需要注意的差異。",src:"§ 6.1；ISO 27001 § 6.1"},
+{id:46,cat:"組織全景與規劃",q:"第 6.3 條要求服務管理計畫包含支援 SMS 的技術工具說明。這對應哪個子項？",opts:["A. f) 與其他方合作的方式","B. g) 用於支援 SMS 的技術","C. h) 如何量測有效性","D. e) 資源"],ans:1,exp:"依第 6.3 g) 條：服務管理計畫應包含用於支援服務管理系統的技術（technology used to support the SMS）。",src:"§ 6.3 g)"},
+{id:47,cat:"組織全景與規劃",q:"依第 4.3 條，確定 SMS 範圍時應考量哪三個因素？",opts:["A. 4.1 的外部和內部議題、4.2 的要求、組織提供的服務","B. 組織的規模、預算、員工數量","C. 供應商數量、客戶數量、服務複雜度","D. 認證目標、市場定位、競爭環境"],ans:0,exp:"依第 4.3 條：於決定範圍時，組織應考量：a) 4.1 中提到的外部和內部議題；b) 4.2 中提到的要求事項；c) 組織提供的服務。",src:"§ 4.3"},
+{id:48,cat:"組織全景與規劃",q:"稽核員發現組織的風險行動從未評估有效性。這違反哪個條款？",opts:["A. 6.1.2（風險文件化）","B. 6.1.3 b)2)（評估因應風險行動的有效性）","C. 9.1（監視和量測）","D. 10.1（矯正措施）"],ans:1,exp:"依第 6.1.3 b)2) 條：組織應規劃如何評估此等行動之有效性（evaluate the effectiveness of these actions）。沒有評估機制直接違反此要求。",src:"§ 6.1.3 b)2)"},
+{id:49,cat:"組織全景與規劃",q:"第 6.3 h) 條要求服務管理計畫說明什麼？",opts:["A. 只說明財務績效","B. 如何量測、稽核、報告和改善 SMS 和服務的有效性","C. 只說明客戶滿意度","D. 只說明事故數量統計"],ans:1,exp:"依第 6.3 h) 條：計畫應包含如何量測（measured）、稽核（audited）、報告（reported）和改善（improved）服務管理系統和服務的有效性。",src:"§ 6.3 h)"},
+{id:50,cat:"組織全景與規劃",q:"服務管理計畫 7.5.4 中是否需要包含資訊安全政策？",opts:["A. 不需要，資安政策獨立管理","B. 是的，7.5.4 d) 明確要求包含變更管理政策、資訊安全政策和服務持續計畫","C. 只需包含服務持續計畫","D. 只需包含變更管理政策"],ans:1,exp:"依第 7.5.4 d) 條：SMS 文件化資訊應包含：變更管理政策（change management policy）、資訊安全政策（information security policy）與服務持續計畫（service continuity plan(s)）。",src:"§ 7.5.4 d)"},
+{id:51,cat:"組織全景與規劃",q:"依第 6.1.3 備註 1，因應風險和機會有哪些選擇方式？",opts:["A. 只能接受或拒絕風險","B. 包括避免風險、承擔風險、消弭風險來源、改變可能性或後果、降低風險、分擔風險、接受風險","C. 只能轉移風險給供應商","D. 只能透過保險管理風險"],ans:1,exp:"依第 6.1.3 備註 1：選擇包括：避免、承擔或增加風險（以尋求機會）、消弭風險來源、改變可能性或後果、通過協議降低風險、與另一方分擔風險、或透過明智決定接受風險。",src:"§ 6.1.3 Note 1"},
+{id:52,cat:"組織全景與規劃",q:"服務管理計畫 6.3 f) 條要求說明什麼？",opts:["A. 服務清單","B. 與涉及服務生命週期的其他方合作的方式","C. 資源計畫","D. 有效性量測方式"],ans:1,exp:"依第 6.3 f) 條：服務管理計畫應包含與涉及服務生命週期的其他方（other parties involved in the service lifecycle）合作的方式。",src:"§ 6.3 f)"},
+{id:53,cat:"組織全景與規劃",q:"依第 6.2.1 條，組織建立服務管理目標後，應保留什麼？",opts:["A. 不需要任何文件","B. 應保留有關服務管理目標的文件化資訊","C. 只需在會議記錄中記錄","D. 只需在年度報告中呈現"],ans:1,exp:"依第 6.2.1 條：組織應保留有關服務管理目標的文件化資訊（The organization shall retain documented information on the service management objectives）。",src:"§ 6.2.1"},
+{id:54,cat:"組織全景與規劃",q:"關注方需求（第 4.2 條備註）可包含哪些類型？",opts:["A. 只有服務需求","B. 服務、績效、法律和法規要求以及與 SMS 和服務相關的契約義務","C. 只有法律要求","D. 只有財務要求"],ans:1,exp:"依第 4.2 條備註：關注方的要求可包括服務（service）、績效（performance）、法律和法規要求以及與 SMS 和服務相關的契約義務（contractual obligations）。",src:"§ 4.2 Note"},
+{id:55,cat:"組織全景與規劃",q:"第 6.3 條要求服務管理計畫包含「已知限制」，以下哪個例子屬於已知限制？",opts:["A. 客戶的業務目標","B. 可能衝擊 SMS 和服務的因素，如人力不足、技術限制、預算限制","C. 供應商的服務能力","D. 法律法規要求"],ans:1,exp:"依第 6.3 b) 條：計畫應包含可能衝擊 SMS 和服務的已知限制（known limitations that can impact the SMS and the services）。這是對組織當前能力的誠實評估，例如人力不足、技術限制或預算限制等。",src:"§ 6.3 b)"},
+
+// ── 領導與支援 56-70 ──────────────────────────────────
+{id:56,cat:"領導與支援",q:"第 5.1 條列舉的 12 項中，哪一項「不在」最高管理階層的要求之內？",opts:["A. 確保服務管理政策及目標已建立","B. 傳達有效服務管理的重要性","C. 親自執行所有 SMS 流程的日常運作","D. 確保 SMS 所需的資源為可取得"],ans:2,exp:"第 5.1 條（a 至 l）要求最高管理階層展現領導及承諾，但不包含「親自執行所有 SMS 流程的日常運作」。領導者需展現承諾，但具體執行可委派。",src:"§ 5.1"},
+{id:57,cat:"領導與支援",q:"服務管理政策（第 5.2.1 條）必須包含哪四個要素？",opts:["A. 適合組織目的、提供目標框架、滿足要求承諾、持續改善承諾","B. SLA 清單、風險矩陣、稽核計畫、目標","C. 服務清單、供應商清單、資源計畫、預算","D. 組態管理、變更管理、事故管理、問題管理程序"],ans:0,exp:"依第 5.2.1 條：服務管理政策應：a) 適合組織目的；b) 提供設定服務管理目標的框架；c) 滿足適用要求事項的承諾；d) 持續改善 SMS 和服務的承諾。",src:"§ 5.2.1"},
+{id:58,cat:"領導與支援",q:"第 5.2.2 條規定服務管理政策應如何傳達？",opts:["A. 以文件化資訊提供、在組織內部進行溝通、視情況向關注方提供","B. 只需在組織內部公告","C. 只需向客戶提供","D. 每季向員工宣讀一次"],ans:0,exp:"依第 5.2.2 條：服務管理政策應：a) 以文件化資訊提供；b) 在組織內部進行溝通；c) 視情況向關注方提供。",src:"§ 5.2.2"},
+{id:59,cat:"領導與支援",q:"第 5.3 條要求最高管理階層指派哪兩項核心責任？",opts:["A. 確保 SMS 符合標準要求、向最高管理階層報告 SMS 和服務的績效","B. 管理所有外部供應商、處理所有客戶抱怨","C. 執行內部稽核、制定服務管理政策","D. 管理 IT 預算、採購 IT 設備"],ans:0,exp:"依第 5.3 條：最高管理階層應指派以下責任及權限：a) 確保 SMS 符合本標準之要求事項；b) 向最高管理階層報告 SMS 之績效。",src:"§ 5.3"},
+{id:60,cat:"領導與支援",q:"第 7.5.4 條列舉的 SMS 必要文件中，以下哪一項「不在」其中？",opts:["A. SMS 範圍","B. 服務目錄（Service Catalogue）","C. 組織架構圖和職位說明書","D. 服務等級協議（SLA）"],ans:2,exp:"第 7.5.4 條列舉的必要文件包括：a) SMS 範圍、b) 政策與目標、c) 服務管理計畫、d) 變更管理政策/資安政策/服務持續計畫、e) SMS 流程、f) 服務要求、g) 服務目錄、h) SLA 等。組織架構圖和職位說明書不在明確列舉清單中。",src:"§ 7.5.4"},
+{id:61,cat:"領導與支援",q:"第 7.2 條（職能）要求組織採取哪四個步驟？",opts:["A. 決定必要職能、確保勝任、必要時採取行動、保留文件化資訊作為勝任的證據","B. 只確認人員持有相關證照","C. 每年對所有 IT 人員進行績效評估","D. 只聘用 APMG 認證人員"],ans:0,exp:"依第 7.2 條：組織應 a) 決定必要職能；b) 確保勝任（基於適當教育、訓練或經驗）；c) 必要時採取行動並評估有效性；d) 保留文件化資訊作為勝任證據。",src:"§ 7.2"},
+{id:62,cat:"領導與支援",q:"第 7.3 條（認知）要求人員應認知哪五個面向？",opts:["A. 服務管理政策、目標、相關服務、對 SMS 有效性的貢獻、未遵循 SMS 要求的影響","B. 只需知道自己的工作職責","C. 只需了解服務管理政策","D. 只需了解事故管理流程"],ans:0,exp:"依第 7.3 條：人員應認知：a) 服務管理政策；b) 服務管理目標；c) 與其工作相關之服務；d) 其對 SMS 有效性之貢獻（含改善績效的益處）；e) 未遵循 SMS 要求事項之影響。",src:"§ 7.3"},
+{id:63,cat:"領導與支援",q:"第 7.4 條（溝通）要求組織決定哪五個溝通要素？",opts:["A. 溝通事項、溝通時間、溝通對象、溝通方式、負責溝通的人員","B. 只需決定溝通方式","C. 只需決定溝通時間和對象","D. 只需決定負責人員"],ans:0,exp:"依第 7.4 條：組織應決定：a) 溝通事項；b) 溝通時間；c) 溝通對象；d) 如何溝通；e) 負責溝通的人員。",src:"§ 7.4"},
+{id:64,cat:"領導與支援",q:"第 7.6 條（知識管理）要求知識應具備哪三個特性？",opts:["A. 知識必須以英文書寫並儲存在雲端","B. 應是相關的（relevant）、可用的（usable）並可提供給適當的人員","C. 知識只能由最高管理階層存取","D. 知識必須每季更新"],ans:1,exp:"依第 7.6 條：知識應是相關的、可用的並可提供給適當的人員（The knowledge shall be relevant, usable and available to appropriate persons）。",src:"§ 7.6"},
+{id:65,cat:"領導與支援",q:"第 7.1 條（資源）要求組織提供哪四類資源？",opts:["A. 人力、技術、資訊和財務資源","B. 只有人力和技術資源","C. 只有財務資源","D. 硬體、軟體、人員、設施"],ans:0,exp:"依第 7.1 條：組織應決定並提供所需的人力（human）、技術（technical）、資訊（information）和財務（financial）資源。這四類資源在標準中多次出現（如 6.3 e)、7.1 等）。",src:"§ 7.1"},
+{id:66,cat:"領導與支援",q:"稽核員發現 IT 服務台人員無法說明自己對 SMS 有效性的具體貢獻。這違反哪個條款？",opts:["A. 7.2 職能","B. 7.3 d) 認知（應認知其對 SMS 有效性的貢獻）","C. 5.3 組織角色和責任","D. 9.1 監視和量測"],ans:1,exp:"依第 7.3 d) 條：人員應認知其對服務管理系統有效性之貢獻，包括改善 SMS 績效的益處。無法說明自己的貢獻，違反認知要求。",src:"§ 7.3 d)"},
+{id:67,cat:"領導與支援",q:"第 7.5.4 條要求的 SMS 文件化資訊中，哪些契約/協議文件是必要的？",opts:["A. 只有外部供應商契約","B. 與外部供應商的契約；與內部供應商或作為供應商的客戶達成的協議","C. 只有 SLA","D. 只有服務要求文件"],ans:1,exp:"依第 7.5.4 條：SMS 文件化資訊應包含：i) 與外部供應商的契約（contracts with external suppliers）；j) 與內部供應商或作為供應商的客戶達成的協議（agreements）。",src:"§ 7.5.4 i), j)"},
+{id:68,cat:"領導與支援",q:"第 7.5.2 條（創建和更新文件化資訊）要求確保哪三項適切性？",opts:["A. 識別及描述（標題/日期/作者等）、格式及媒體、合宜性及適切性之審查及核准","B. 只確保內容正確","C. 只確保有適當的核准人員","D. 只確保有電子版本"],ans:0,exp:"依第 7.5.2 條：應確保：a) 識別及描述（如標題、日期、作者、參引號碼）；b) 格式（如語言、軟體版本、圖形）及媒體（如紙本、電子）；c) 合宜性及適切性之審查及核准。",src:"§ 7.5.2"},
+{id:69,cat:"領導與支援",q:"第 5.1 d) 條要求最高管理階層確保什麼？",opts:["A. 只確保服務目標達成","B. 確保決定組織及其客戶的價值","C. 只確保財務績效","D. 只確保員工滿意度"],ans:1,exp:"依第 5.1 d) 條：確保決定組織及其客戶的價值（ensuring that what constitutes value for the organization and its customers is determined）。這是 20000 特有的要求，體現服務管理以客戶價值為核心的理念。",src:"§ 5.1 d)"},
+{id:70,cat:"領導與支援",q:"稽核員發現服務管理政策已 5 年未更新且內容不適用。這同時違反哪些條款？",opts:["A. 只違反 5.2.1","B. 5.2.1（政策適合性）和 9.3（管理審查應涵蓋政策適切性）","C. 只違反 9.3","D. 不構成不符合"],ans:1,exp:"服務管理政策（5.2.1）應適合組織目的。政策 5 年未更新且內容不適用，既違反 5.2.1（政策適合性），也違反 9.3 條管理審查的要求（9.3 f 要求審查政策遵循性與適切性）。",src:"§ 5.2.1, 9.3 f)"},
+
+// ── 服務組合與交付 71-90 ──────────────────────────────
+{id:71,cat:"服務組合與交付",q:"第 8.2.2 條要求組織如何決定服務的重要性（criticality）？",opts:["A. 依 IT 系統採購成本排序","B. 根據組織、客戶、使用者和其他關注方的需求","C. 依服務技術複雜程度","D. 由 IT 主管單方面決定"],ans:1,exp:"依第 8.2.2 條：組織應根據組織、客戶、使用者和其他關注方之需求，決定服務的重要性。組織亦應決定和管理服務之間的相依性和重複性。",src:"§ 8.2.2"},
+{id:72,cat:"服務組合與交付",q:"第 8.2.6 條要求 CI 的組態資訊應記錄哪五個要素？",opts:["A. 唯一識別、CI 類型、CI 描述、與其他 CI 的關係、狀態","B. 採購日期、成本、折舊、保固、供應商","C. 只需記錄唯一識別碼和狀態","D. 供應商名稱、版本號碼、安裝位置"],ans:0,exp:"依第 8.2.6 條：每個 CI 的組態資訊應包括：a) 唯一識別；b) 組態項目類型；c) 組態項目的描述；d) 與其他 CI 的關係；e) 狀態。",src:"§ 8.2.6"},
+{id:73,cat:"服務組合與交付",q:"第 8.2.6 條要求何時更新組態資訊？",opts:["A. 每個月定期更新","B. 組態項目變更部署後應更新","C. 只在年度稽核時更新","D. 只在發生事故後更新"],ans:1,exp:"依第 8.2.6 條：組態資訊應於 CI 變更部署後更新。CI 的變更應是可追溯（traceable）和可稽核（auditable）的，以維持組態資訊的完整性。",src:"§ 8.2.6"},
+{id:74,cat:"服務組合與交付",q:"第 8.2.4 條（服務目錄管理）要求服務目錄包含哪些資訊？",opts:["A. IT 預算和人力計畫","B. 讓組織、客戶、使用者和關注方了解服務、預期結果和服務間相依關係的資訊","C. 只需服務名稱和負責部門","D. 供應商聯絡資料和契約到期日"],ans:1,exp:"依第 8.2.4 條：服務目錄應涵蓋足夠資訊讓組織、客戶、使用者和其他關注方了解服務、其預期結果和服務間相依關係。",src:"§ 8.2.4"},
+{id:75,cat:"服務組合與交付",q:"第 8.2.3.1 條的核心要求是什麼？",opts:["A. 組織應委外所有非核心服務","B. 組織應對標準要求和服務交付保留最終可歸責性，無論任何方參與服務生命週期","C. 組織應每季審查供應商績效","D. 組織應建立 CMDB"],ans:1,exp:"依第 8.2.3.1 條：組織應對本標準中規定的要求事項和服務的交付負最終責任（retain accountability），無論任何團體參與支援服務生命週期的活動。",src:"§ 8.2.3.1"},
+{id:76,cat:"服務組合與交付",q:"第 8.2.3.1 條明確禁止其他方做什麼？",opts:["A. 禁止提供超過三項服務","B. 不得提供或運作 SMS 範圍內的所有服務、服務元件或流程","C. 禁止直接與客戶溝通","D. 禁止修改 SLA 條款"],ans:1,exp:"依第 8.2.3.1 條：其他方不得提供或運作服務管理系統範圍內的所有服務、服務元件或流程（Other parties shall not provide or operate all services, service components or processes within the scope of the SMS）。",src:"§ 8.2.3.1"},
+{id:77,cat:"服務組合與交付",q:"第 8.2.5 條（資產管理）要求組織確保資產管理達到什麼目的？",opts:["A. 確保資產的財務價值最大化","B. 確保用於交付服務的資產得到管理，以滿足服務要求和 6.3 c) 的義務","C. 只確保資產清冊的完整性","D. 確保資產折舊正確計算"],ans:1,exp:"依第 8.2.5 條：組織應確保用於交付服務的資產得到管理，以滿足服務要求以及 6.3 c) 提及之義務。資產管理需與服務要求相連結。",src:"§ 8.2.5"},
+{id:78,cat:"服務組合與交付",q:"第 8.2.6 條規定組態資訊的存取應如何管理？",opts:["A. 任何人都可以存取和修改","B. 組態資訊的存取應加以控制","C. 只有管理階層可以存取","D. 只有外部稽核員可以存取"],ans:1,exp:"依第 8.2.6 條：組態資訊的存取應加以控制（Access to configuration information shall be controlled）。稽核員應確認存取控制機制的存在。",src:"§ 8.2.6"},
+{id:79,cat:"服務組合與交付",q:"第 8.2.6 條要求組織定期驗證組態資訊的準確性，若發現缺失應如何處理？",opts:["A. 記錄並等待下次審查","B. 組織應依規劃之期間驗證準確性，若發現缺失，應採取必要措施","C. 由供應商提供確認","D. 只在發生事故後驗證"],ans:1,exp:"依第 8.2.6 條：組織應依規劃之期間（at planned intervals）驗證組態資訊的準確性。若發現缺失，組織應採取必要措施（take necessary actions）。",src:"§ 8.2.6"},
+{id:80,cat:"服務組合與交付",q:"稽核員發現某 CI 在 6 個月內被修改 3 次，但 CMDB 中的「與其他 CI 的關係」欄位從未更新。這構成什麼稽核發現？",opts:["A. 只是格式問題，不構成不符合","B. 不符合：CI 變更部署後應更新完整的組態資訊，包含與其他 CI 的關係","C. 只是改善機會","D. 不需要記錄關係欄位"],ans:1,exp:"依第 8.2.6 條：每個 CI 的組態資訊應包含與其他 CI 的關係（d 項），且組態資訊應於 CI 變更部署後更新。6 個月未更新關係欄位是明確的不符合事項。",src:"§ 8.2.6"},
+{id:81,cat:"服務組合與交付",q:"第 8.2.3.2 條要求組織對其他方的控制包含哪兩類量測？",opts:["A. 只有財務控制","B. 流程績效的量測和評估；服務和服務元件滿足服務要求的有效性量測和評估","C. 只有合約條款的控制","D. 只有資訊安全控制"],ans:1,exp:"依第 8.2.3.2 條：組織應就以下事項對其他方定義並實施相關控制：a) 流程績效的量測和評估；b) 對服務和服務元件滿足服務要求的有效性進行量測和評估。",src:"§ 8.2.3.2"},
+{id:82,cat:"服務組合與交付",q:"第 8.2.3.1 條要求組織應決定並文件化記錄哪三類其他方參與資訊？",opts:["A. 由其他方提供或運作的服務、服務元件、以及 SMS 中由其他方運作的流程或部分流程","B. 只記錄供應商名稱","C. 只記錄契約金額","D. 只記錄服務名稱"],ans:0,exp:"依第 8.2.3.1 條：組織應決定並文件化：a) 由其他方提供或運作的服務；b) 由其他方提供或運作的服務元件；c) 組織 SMS 中由其他方運作的流程或部分流程。",src:"§ 8.2.3.1"},
+{id:83,cat:"服務組合與交付",q:"第 8.2.4 條（服務目錄管理）規定存取的範圍是什麼？",opts:["A. 只向組織內部人員提供存取","B. 應向客戶、使用者和其他關注方提供對服務目錄中適當部分的存取","C. 只向最高管理階層提供","D. 只向外部稽核員提供"],ans:1,exp:"依第 8.2.4 條：組織應向其客戶、使用者和其他關注方提供對服務目錄（中適當部分）的存取（provide access to appropriate parts of the service catalogue(s)）。",src:"§ 8.2.4"},
+{id:84,cat:"服務組合與交付",q:"稽核員發現組織有一個服務完全由外部供應商 A 提供和運作，且組織沒有任何監控或介入的機制。最根本的問題是什麼？",opts:["A. 供應商 A 的資安措施不足","B. 組織失去了對 SMS 要求和服務交付的最終可歸責性，違反 8.2.3.1 條","C. SLA 設計不完整","D. 服務目錄不夠詳細"],ans:1,exp:"依第 8.2.3.1 條：組織應對標準要求和服務交付保留最終可歸責性，無論任何方參與。完全沒有監控機制意味著組織喪失了最終可歸責性，這是最根本的問題。",src:"§ 8.2.3.1"},
+{id:85,cat:"服務組合與交付",q:"第 8.2.3.1 條規定組織應如何整合各方的服務和流程？",opts:["A. 不需要整合，各自獨立運作","B. 整合 SMS 中由組織或其他方提供或運作的服務、服務元件和流程，以滿足服務要求","C. 只需整合外部供應商提供的服務","D. 只需整合核心服務"],ans:1,exp:"依第 8.2.3.1 條：組織應整合服務管理系統中由組織或其他方提供或運作的服務、服務元件和流程，以滿足服務要求。並應協調服務生命週期中涉及其他方的所有活動。",src:"§ 8.2.3.1"},
+{id:86,cat:"服務組合與交付",q:"第 8.2.2 條（服務規劃）對於服務要求的文件化要求是什麼？",opts:["A. 只有新服務需要決定服務要求","B. 應決定並文件化現有服務、新服務和服務變更之服務要求","C. 只有重大服務變更需要文件化","D. 服務要求只需客戶口頭確認"],ans:1,exp:"依第 8.2.2 條：應決定並文件化（shall be determined and documented）現有服務、新服務和服務變更之服務要求（service requirements）。",src:"§ 8.2.2"},
+{id:87,cat:"服務組合與交付",q:"第 8.2.2 條規定組織在提出服務變更時，應考量哪些因素？",opts:["A. 只考量技術可行性","B. 考量已知的限制和風險，以使服務與服務管理政策、目標和服務要求維持一致","C. 只考量客戶要求","D. 只考量財務影響"],ans:1,exp:"依第 8.2.2 條：組織應考量已知的限制和風險，在需要時提出變更，以使服務與服務管理政策、服務管理目標和服務要求維持一致。",src:"§ 8.2.2"},
+{id:88,cat:"服務組合與交付",q:"第 8.2.3.1 條規定其他方可以是哪三類？",opts:["A. 只有外部供應商","B. 外部供應商、內部供應商或作為供應商的客戶","C. 只有內部供應商","D. 只有認證機構"],ans:1,exp:"依第 8.2.3.1 條：其他方可以是外部供應商（external supplier）、內部供應商（internal supplier）或作為供應商的客戶（customer acting as a supplier）。",src:"§ 8.2.3.1"},
+{id:89,cat:"服務組合與交付",q:"組態管理資訊應提供給哪些活動使用？",opts:["A. 只提供給問題管理","B. 應於適當時提供給其他服務管理活動","C. 只提供給變更管理","D. 只提供給最高管理階層"],ans:1,exp:"依第 8.2.6 條：組態資訊應於適當時提供（shall be made available）給其他服務管理活動。這體現了組態管理作為其他流程基礎的作用。",src:"§ 8.2.6"},
+{id:90,cat:"服務組合與交付",q:"第 8.2.6 條，組態資訊記錄的詳細程度應如何決定？",opts:["A. 應記錄所有可能的細節","B. 應相稱於服務的關鍵性（criticality）和類型","C. 由 IT 主管決定最低記錄要求","D. 依照供應商建議的最佳實踐"],ans:1,exp:"依第 8.2.6 條：應將組態資訊記錄到相稱於服務的關鍵性和類型的詳細程度（to a level of detail appropriate to the criticality and type of services）。",src:"§ 8.2.6"},
+
+// ── 關係與協議管理 91-110 ──────────────────────────────
+{id:91,cat:"關係與協議管理",q:"第 8.3.2 條（營運關係管理）對客戶滿意度量測的具體要求是什麼？",opts:["A. 每年對所有客戶進行書面問卷","B. 依規劃之期間，根據客戶的代表性樣本量測，分析審查以識別改善機會","C. 只在客戶提出抱怨後才調查","D. 委託外部市調公司每三年大規模調查"],ans:1,exp:"依第 8.3.2 條：組織應依規劃之期間，根據客戶的代表性樣本（representative sample）量測服務滿意度。量測結果應分析、審查以識別改善機會和報告。",src:"§ 8.3.2"},
+{id:92,cat:"關係與協議管理",q:"第 8.3.2 條，當服務抱怨無法透過正常管道解決時，應採取什麼措施？",opts:["A. 直接退款給客戶","B. 應提供向上升級（escalation）的方法","C. 暫停服務直到問題解決","D. 轉交法律部門處理"],ans:1,exp:"依第 8.3.2 條：服務抱怨應被記錄、管理至結案和報告。當服務抱怨無法透過正常管道解決時，應提供向上升級（escalation）的方法。",src:"§ 8.3.2"},
+{id:93,cat:"關係與協議管理",q:"第 8.3.3 條（服務等級管理），SLA 監視應關注哪兩個面向？",opts:["A. 供應商績效和員工滿意度","B. 服務等級目標的績效，以及實際工作負荷與 SLA 工作負荷限制的比較","C. IT 預算使用率和設備故障率","D. 員工培訓時數和認證取得率"],ans:1,exp:"依第 8.3.3 條：應監視、審查和報告：a) 服務等級目標的績效；b) 實際工作負荷和期間變化與 SLA 中的工作負荷限制的比較。",src:"§ 8.3.3"},
+{id:94,cat:"關係與協議管理",q:"第 8.3.4.1 條，外部供應商的契約應包含哪些主要內容？",opts:["A. 供應商財務狀況和信用評等","B. 服務/元件/流程範圍、需滿足的要求、SLT 或契約義務、授權責任","C. 供應商員工的 CV 和背景調查","D. 供應商的 ISO 認證證書和保險文件"],ans:1,exp:"依第 8.3.4.1 條：契約應包含或參照：a) 服務/元件/流程的範圍；b) 供應商需滿足的要求；c) 服務等級目標或其他契約義務；d) 授權責任。",src:"§ 8.3.4.1"},
+{id:95,cat:"關係與協議管理",q:"稽核員發現組織與外部供應商的契約未包含服務等級目標，應記錄為什麼？",opts:["A. 稽核觀察（Observation）","B. 改善機會（OFI）","C. 不符合事項（Nonconformity）","D. 澄清要求"],ans:2,exp:"第 8.3.4.1 c) 條明確要求契約應包含或參照服務等級目標或其他契約義務。缺少此要求是明確的不符合事項。",src:"§ 8.3.4.1 c)"},
+{id:96,cat:"關係與協議管理",q:"第 8.3.4.2 條，對於內部供應商，組織需要做什麼？",opts:["A. 不需要任何管理","B. 發展、議定和維持文件化協議，以界定服務等級目標、承諾、活動和介面","C. 只需要口頭協議","D. 只需每年審查一次績效"],ans:1,exp:"依第 8.3.4.2 條：對於每個內部供應商或作為供應商的客戶，組織應發展、議定和維持文件化協議（documented agreement），界定服務等級目標、其他承諾、活動以及與其他方的介面。",src:"§ 8.3.4.2"},
+{id:97,cat:"關係與協議管理",q:"第 8.3.4.1 條，當外部供應商契約變更時，必須在何時進行什麼評估？",opts:["A. 變更後 30 天內回顧","B. 在契約變更核准之前，評估變更對 SMS 和服務的衝擊","C. 每年年底例行審查","D. 僅在客戶提出要求時"],ans:1,exp:"依第 8.3.4.1 條：在合約變更核准之前（before the change is approved），應評估契約變更對 SMS 和服務的衝擊。這是事前（pre-approval）評估要求。",src:"§ 8.3.4.1"},
+{id:98,cat:"關係與協議管理",q:"第 8.3.3 條，若服務等級目標未達成，組織應做什麼？",opts:["A. 立即終止 SLA","B. 識別改善機會","C. 向客戶支付賠償","D. 暫停服務"],ans:1,exp:"依第 8.3.3 條：如果未達到服務等級目標（Where service level targets are not met），組織應識別改善機會（shall identify opportunities for improvement）。",src:"§ 8.3.3"},
+{id:99,cat:"關係與協議管理",q:"第 8.3.4.1 條，外部供應商的 SLT 與客戶 SLA 之間存在缺口（供應商 99%，客戶承諾 99.5%），組織應如何處理？",opts:["A. 不需要，兩者獨立管理","B. 評估外部供應商 SLT 與客戶 SLA 的一致性，並管理已識別的風險","C. 只需調整供應商 SLT","D. 讓客戶直接與外部供應商協商"],ans:1,exp:"依第 8.3.4.1 條：組織應評估（assess）外部供應商 SLT 或其他契約義務與客戶 SLA 的一致性（alignment），並管理已識別的風險。供應商 99% 低於客戶 99.5% 是一個需要記錄和管理的缺口。",src:"§ 8.3.4.1"},
+{id:100,cat:"關係與協議管理",q:"第 8.3.3 條，SLA 應基於什麼建立？",opts:["A. 只基於歷史績效數據","B. 基於文件化的服務需求（documented service requirements）","C. 只基於競爭對手的 SLA","D. 只基於管理層的要求"],ans:1,exp:"依第 8.3.3 條：對於交付的每項服務，組織應基於文件化服務需求（based on the documented service requirements）建立一個或多個 SLA。",src:"§ 8.3.3"},
+{id:101,cat:"關係與協議管理",q:"稽核員發現組織有 8 項服務，但只有 5 份 SLA，3 項服務未建立 SLA。這違反哪個條款？",opts:["A. 8.3.2（營運關係管理）","B. 8.3.3（對於每項交付的服務，應建立一個或多個 SLA）","C. 8.2.4（服務目錄管理）","D. 6.3（服務管理計畫）"],ans:1,exp:"依第 8.3.3 條：對於交付的「每項服務」（for each service delivered），組織應建立一個或多個 SLA。3 項服務未建立 SLA 是明確的不符合事項。",src:"§ 8.3.3"},
+{id:102,cat:"關係與協議管理",q:"第 8.3.2 條，組織對客戶關係管理的指定安排要求是什麼？",opts:["A. 只需有一個聯絡窗口","B. 應有一名或多名特定人員負責管理客戶關係和維持客戶滿意度；建立與客戶和關注方溝通的安排","C. 只需有客戶投訴電話","D. 只需提供服務滿意度問卷"],ans:1,exp:"依第 8.3.2 條：組織應有一名或多名特定人員（one or more designated individuals）負責管理客戶關係和維持客戶滿意度。同時應建立與客戶及其他關注方溝通的安排。",src:"§ 8.3.2"},
+{id:103,cat:"關係與協議管理",q:"第 8.3.4.1 條，組織與外部供應商之間的爭議應如何處理？",opts:["A. 由最高管理階層仲裁","B. 應予以記錄並管理至結案","C. 立即轉交法院處理","D. 由供應商單方面決定"],ans:1,exp:"依第 8.3.4.1 條：組織與外部供應商之間的爭議應予以記錄（shall be recorded）並管理至結案（managed to closure）。",src:"§ 8.3.4.1"},
+{id:104,cat:"關係與協議管理",q:"服務抱怨記錄中有 3 件已超過 60 天未結案且無後續追蹤。這違反哪個條款的哪項要求？",opts:["A. 8.3.3 服務等級管理","B. 8.3.2 服務抱怨應被記錄、管理至結案（managed to closure）","C. 10.1 矯正措施","D. 9.4 服務報告"],ans:1,exp:"依第 8.3.2 條：服務抱怨應被記錄、管理至結案（managed to closure）和報告。60 天未結案且無追蹤，違反了「管理至結案」的明確要求。",src:"§ 8.3.2"},
+{id:105,cat:"關係與協議管理",q:"第 8.3.3 條備註說明服務協議可以採取哪些形式？",opts:["A. 只能是正式的書面合約","B. 可以是文件化協議、會議紀錄中的口頭協議、電子郵件中明述的協議或服務條款協議","C. 只能是電子郵件確認","D. 只能是雙方簽署的合約"],ans:1,exp:"依第 8.3.3 條備註：服務協議可以採取多種形式，如：文件化協議、會議紀錄中的口頭協議、於電子郵件中明述的協議或服務條款協議（agreement to terms of service）。",src:"§ 8.3.3 Note"},
+{id:106,cat:"關係與協議管理",q:"第 8.3.2 條，組織在績效趨勢審查上有何定期要求？",opts:["A. 只在客戶要求時審查","B. 依規劃之期間審查服務的績效趨勢和結果","C. 只在年度管理審查時","D. 由最高管理階層每季審查"],ans:1,exp:"依第 8.3.2 條：依規劃之期間（at planned intervals），組織應審查服務的績效趨勢（performance trends）和結果（outcomes of the services）。",src:"§ 8.3.2"},
+{id:107,cat:"關係與協議管理",q:"第 8.3.1 條（供應商管理一般要求），組織可委由供應商執行哪三類工作？",opts:["A. 提供或運作服務、提供或運作服務元件、運作 SMS 中的流程或部分流程","B. 只有提供硬體設備","C. 只有提供技術支援","D. 只有提供人力資源"],ans:0,exp:"依第 8.3.1 條：組織可委由供應商：a) 提供或運作服務；b) 提供或運作服務元件；c) 運作組織 SMS 中的流程或部分流程。",src:"§ 8.3.1"},
+{id:108,cat:"關係與協議管理",q:"第 8.3.4.2 條，內部供應商績效未達成時，組織應如何處理？",opts:["A. 直接終止內部協議","B. 確保識別改善機會","C. 立即向最高管理階層提報","D. 請外部顧問接管"],ans:1,exp:"依第 8.3.4.2 條：若服務等級目標或其他協議的承諾未達成，組織應確保識別改善機會（shall ensure that opportunities for improvement are identified）。",src:"§ 8.3.4.2"},
+{id:109,cat:"關係與協議管理",q:"圖 2（服務生命週期各方關係圖）中，組織與客戶之間使用哪種協議類型？",opts:["A. 契約（Contract）","B. 服務等級協議（SLA）","C. 文件化協議（Documented Agreement）","D. 口頭協議"],ans:1,exp:"依圖 2（第 8.3.1 條）：組織與外部客戶及內部客戶之間使用服務等級協議（SLA）。組織與外部供應商使用契約（Contract），與內部供應商及作為供應商的客戶使用文件化協議。",src:"§ 8.3.1 Figure 2"},
+{id:110,cat:"關係與協議管理",q:"第 8.3.1 條備註 2 指出標準中的供應商管理排除了什麼？",opts:["A. 供應商的績效監視","B. 供應商的採購（procurement）","C. 供應商的資安評估","D. 供應商的合約談判"],ans:1,exp:"依第 8.3.1 條備註 2：本標準中的供應商管理不包括供應商的採購（Supplier management in this document excludes the procurement of suppliers）。",src:"§ 8.3.1 Note 2"},
+
+// ── 服務設計轉移變更 111-130 ──────────────────────────
+{id:111,cat:"服務設計轉移變更",q:"第 8.5.1.1 條，變更管理政策必須定義哪三類事項？",opts:["A. 受變更管理管制的服務元件及其他項目；變更類別（含緊急變更）及管理方式；可能對客戶或服務產生重大衝擊的變更判斷準則","B. 變更申請者資格要求、批准時限、費用分攤方式","C. 只需定義緊急變更處理流程","D. 變更管理委員會的組成和會議頻率"],ans:0,exp:"依第 8.5.1.1 條：變更管理政策應定義：a) 受變更管理管制的服務元件及其他項目；b) 變更類別（含緊急變更）及管理方式；c) 可能對客戶或服務產生重大衝擊的變更判斷準則。",src:"§ 8.5.1.1"},
+{id:112,cat:"服務設計轉移變更",q:"第 8.5.1.2 條，哪些情況必須使用 8.5.2 的服務設計和轉移流程？",opts:["A. 所有變更都必須通過服務設計和轉移","B. 依政策認定的重大影響新服務或服務變更；服務移除；服務轉移（移入/移出組織）","C. 只有緊急變更","D. 只有涉及外部供應商的變更"],ans:1,exp:"依第 8.5.1.2 條：應使用 8.5.2 的情況：a/b) 依政策認定的重大影響新服務或服務變更；c) 政策要求的變更類別；d) 服務移除；e) 從組織轉移服務給他方；f) 從他方轉移服務給組織。",src:"§ 8.5.1.2"},
+{id:113,cat:"服務設計轉移變更",q:"第 8.5.1.3 條，變更決策應考量哪五類潛在衝擊？",opts:["A. 只考量技術風險","B. 對現有服務、客戶/使用者/關注方、政策和計畫、容量/可用性/持續性/資安、其他變更請求/發行/部署計畫","C. 只考量財務成本","D. 只考量對 SLA 的影響"],ans:1,exp:"依第 8.5.1.3 條：應考量變更對：a) 現有服務；b) 客戶/使用者/其他關注方；c) 本標準要求的政策和計畫；d) 容量/服務可用性/服務持續性/資訊安全；e) 其他變更請求/發行/部署計畫。",src:"§ 8.5.1.3"},
+{id:114,cat:"服務設計轉移變更",q:"第 8.5.3 條，在將發行版本部署到正式環境之前，必須執行什麼動作？",opts:["A. 通知所有使用者並取得書面同意","B. 應建立受影響組態項目的組態基準（baseline）","C. 取得供應商技術保證書","D. 只需 IT 主管口頭批准"],ans:1,exp:"依第 8.5.3 條：將發行版本部署到正式環境前，應建立受影響 CI 的組態基準（baseline）。這確保了在出現問題時可以回滾到已知狀態。",src:"§ 8.5.3"},
+{id:115,cat:"服務設計轉移變更",q:"第 8.5.2.1 條，對要移除的服務，規劃應額外包含哪些內容？",opts:["A. 移除服務的日期，以及封存、報廢或轉移資料/文件化資訊/服務元件的活動","B. 客戶補償方案","C. 移除後的成本節省分析","D. 相關人員的績效評估"],ans:0,exp:"依第 8.5.2.1 條：對要移除的服務，規劃應額外涵蓋移除服務的日期以及封存、報廢或轉移資料、文件化資訊和服務元件的相關活動。",src:"§ 8.5.2.1"},
+{id:116,cat:"服務設計轉移變更",q:"第 8.5.2.3 條，若服務驗收準則未達成，應如何處理？",opts:["A. 自動推遲服務上線 30 天","B. 組織和關注方應決定必要的措施和部署","C. 直接終止服務開發","D. 退還開發費用給客戶"],ans:1,exp:"依第 8.5.2.3 條：若服務驗收準則未能達成，組織和關注方應決定必要的措施和部署（make a decision on necessary actions and deployment）。",src:"§ 8.5.2.3"},
+{id:117,cat:"服務設計轉移變更",q:"第 8.5.1.3 條，對「未成功的變更」應如何處理？",opts:["A. 直接記錄並關閉","B. 對撤銷或補救活動應加以規劃並於可能時測試；應調查並採取經同意的措施","C. 立即啟動服務持續計畫","D. 由最高管理階層裁決後才能關閉"],ans:1,exp:"依第 8.5.1.3 條：對於未成功變更的撤銷或補救活動應加以規劃，並於可能時進行測試。未成功變更應加以調查，並採取與經同意的措施。",src:"§ 8.5.1.3"},
+{id:118,cat:"服務設計轉移變更",q:"第 8.5.3 條，發行版本成敗的量測必須包含什麼特別要素？",opts:["A. 只包含部署成功率","B. 應包含發行版本部署後一段時間內與發行版本相關的事故","C. 只包含使用者滿意度","D. 只包含技術測試結果"],ans:1,exp:"依第 8.5.3 條：量測應包含（include）發行版本部署後一段時間內與發行版本相關的事故（incidents related to a release in the period following deployment）。",src:"§ 8.5.3"},
+{id:119,cat:"服務設計轉移變更",q:"稽核員發現組織的變更管理政策沒有定義緊急變更的類別和管理方式。這直接違反哪個條款？",opts:["A. 8.5.1.2（變更管理啟動）","B. 8.5.1.1 b)（政策應定義變更類別包含緊急變更及其管理方式）","C. 8.5.3（發行及部署管理）","D. 8.2.6（組態管理）"],ans:1,exp:"依第 8.5.1.1 b) 條：變更管理政策應定義變更的類別，包括緊急變更（emergency change），以及如何管理。缺少緊急變更類別定義直接違反此條款。",src:"§ 8.5.1.1 b)"},
+{id:120,cat:"服務設計轉移變更",q:"第 8.5.3 條規定發行版本必須在何時驗證？",opts:["A. 部署後再驗證","B. 在部署前應依據文件化驗收準則驗證與核准","C. 在客戶要求時驗證","D. 只需技術測試，不需正式驗證"],ans:1,exp:"依第 8.5.3 條：發行版本應於部署前（before deployment）依據文件化驗收準則（documented acceptance criteria）驗證與核准。",src:"§ 8.5.3"},
+{id:121,cat:"服務設計轉移變更",q:"第 8.5.1.3 條，變更記錄應依規劃之期間如何分析？",opts:["A. 只在問題發生後才分析","B. 應分析以偵測趨勢；結果與結論應記錄和審查以識別改善機會","C. 只需統計變更數量","D. 只在年度管理審查時才分析"],ans:1,exp:"依第 8.5.1.3 條：變更要求應依規劃期間進行分析以偵測趨勢（detect trends）。由分析獲得的結果與結論應加以記錄與審查，以識別改善機會。",src:"§ 8.5.1.3"},
+{id:122,cat:"服務設計轉移變更",q:"第 8.5.2.1 條，對要轉移的服務，規劃應額外包含什麼？",opts:["A. 只需要一個上線日期","B. 轉移日期，以及轉移資料、文件化資訊、知識和服務元件的相關活動","C. 只需要客戶確認函","D. 只需供應商技術交接文件"],ans:1,exp:"依第 8.5.2.1 條：對要轉移的服務，規劃應額外涵蓋轉移服務的日期（date(s) for the transfer）以及轉移資料、文件化資訊、知識（knowledge）和服務元件的相關活動。",src:"§ 8.5.2.1"},
+{id:123,cat:"服務設計轉移變更",q:"第 8.5.3 條，發行部署計畫應如何與變更管理協調？",opts:["A. 完全獨立，不需要協調","B. 應整合變更管理，並包含已透過發行而結案的相關變更請求、已知錯誤或問題","C. 只需通知使用者","D. 只需供應商確認"],ans:1,exp:"依第 8.5.3 條：規劃應整合（co-ordinated with）變更管理，並包含已透過發行而結案的相關變更請求、已知錯誤或問題（references to the related requests for change, known errors or problems which are being closed through the release）。",src:"§ 8.5.3"},
+{id:124,cat:"服務設計轉移變更",q:"稽核員發現服務上線後兩週內有 5 件與此次變更相關的事故，但發行分析沒有納入這些事故。這違反哪個要求？",opts:["A. 8.6.1 事故管理","B. 8.5.3 發行分析量測應包含發行後一段時間內的相關事故","C. 8.6.3 問題管理","D. 9.1 監視和量測"],ans:1,exp:"依第 8.5.3 條：量測應包含發行版本部署後一段時間內與發行版本相關的事故（incidents related to a release in the period following deployment）。未納入相關事故違反了此要求。",src:"§ 8.5.3"},
+{id:125,cat:"服務設計轉移變更",q:"第 8.5.2.3 條，新增或變更服務建立的目的是什麼？",opts:["A. 只為技術展示","B. 應建立並測試，以驗證符合服務需求、文件化設計和議定的服務驗收準則","C. 只為通過稽核","D. 只為取得管理階層批准"],ans:1,exp:"依第 8.5.2.3 條：新增或變更服務應加以建立並測試（built and tested），以驗證符合服務需求、文件化設計（documented design）和議定的服務驗收準則（agreed service acceptance criteria）。",src:"§ 8.5.2.3"},
+{id:126,cat:"服務設計轉移變更",q:"第 8.5.1.3 條對已核准變更的部署溝通有何要求？",opts:["A. 只需通知技術團隊","B. 預定部署日期和其他部署細節應向關注方溝通與傳達","C. 只需通知客戶","D. 只需在部署後告知"],ans:1,exp:"依第 8.5.1.3 條：已核准的變更的預定部署日期（proposed deployment dates）和其他部署細節（other deployment details）應向關注方（interested parties）溝通與傳達。",src:"§ 8.5.1.3"},
+{id:127,cat:"服務設計轉移變更",q:"第 8.5.2.2 條（設計），新服務的設計必須包含對其他服務的哪種評估？",opts:["A. 不需要評估其他服務","B. 應包含對其他服務的衝擊（impact on other services）","C. 只需技術相容性測試","D. 只需客戶確認"],ans:1,exp:"依第 8.5.2.2 f) 條：設計應包含對其他服務的衝擊（impact on other services）。稽核員查驗新服務設計文件時，應確認此要素的存在。",src:"§ 8.5.2.2 f)"},
+{id:128,cat:"服務設計轉移變更",q:"第 8.5.2.3 條，轉移活動完成後，組織應如何向關注方溝通？",opts:["A. 只需更新服務目錄","B. 應向關注方報告預期成果的達成狀況","C. 只需關閉變更請求","D. 只需更新 CMDB"],ans:1,exp:"依第 8.5.2.3 條：在完成轉移活動後（following the completion of the transition activities），組織應向關注方報告預期成果的達成狀況（achievements against the intended outcomes）。",src:"§ 8.5.2.3"},
+{id:129,cat:"服務設計轉移變更",q:"第 8.5.1.3 條，組織應如何審查變更有效性？",opts:["A. 只在問題發生時才審查","B. 組織應審查變更的有效性，並採取經關注方同意的措施","C. 只由最高管理階層審查","D. 只審查失敗的變更"],ans:1,exp:"依第 8.5.1.3 條：組織應審查（shall review）變更的有效性（effectiveness），並採取經關注方同意（agreed with interested parties）的措施。",src:"§ 8.5.1.3"},
+{id:130,cat:"服務設計轉移變更",q:"第 8.5.2.1 條，新增或變更服務規劃的基礎是什麼？",opts:["A. 只使用技術規格","B. 應使用 8.2.2 中決定的服務要求","C. 只使用客戶口頭說明","D. 只使用歷史經驗"],ans:1,exp:"依第 8.5.2.1 條：規劃時應採用 8.2.2 中決定的新增或變更服務的服務要求（service requirements determined in 8.2.2）。",src:"§ 8.5.2.1"},
+
+// ── 事故問題請求管理 131-150 ──────────────────────────
+{id:131,cat:"事故問題請求管理",q:"第 8.6.1 條，事故管理的處理步驟正確順序是什麼？",opts:["A. 記錄和分類→考量衝擊和緊急程度排優先→必要時升級→解決→結案","B. 分類→記錄→優先排序→升級→解決→結案","C. 升級→記錄→分類→解決→結案","D. 優先排序→記錄→解決→分類→結案"],ans:0,exp:"依第 8.6.1 條：事故應：a) 記錄和分類；b) 考量衝擊和緊急程度排定優先順序；c) 必要時升級；d) 解決；e) 結案。事故紀錄應隨所採取的措施而更新。",src:"§ 8.6.1"},
+{id:132,cat:"事故問題請求管理",q:"第 8.6.1 條，對重大事故（Major Incident）有哪些特別要求？",opts:["A. 所有事故都應視為重大事故","B. 應決定重大事故準則；依文件化程序分類管理；最高管理階層應被告知；指派管理責任；事後應報告和審查","C. 重大事故只需提交書面報告","D. 重大事故完全委由外部供應商負責"],ans:1,exp:"依第 8.6.1 條：應決定重大事故準則；依文件化程序分類和管理；最高管理階層（top management）應被告知；組織應指派每一重大事故的管理責任；事故解決後應報告和審查以識別改善機會。",src:"§ 8.6.1"},
+{id:133,cat:"事故問題請求管理",q:"第 8.6.3 條，問題管理如何識別問題？",opts:["A. 只依賴客戶主動回報","B. 分析事故的資料和趨勢以識別問題，並執行根本原因分析","C. 由供應商定期提交問題報告","D. 只在重大事故後識別問題"],ans:1,exp:"依第 8.6.3 條：組織應分析事故的資料和趨勢以識別問題。組織應執行根本原因分析（root cause analysis）並決定防止事故發生或再發生的可能措施。",src:"§ 8.6.3"},
+{id:134,cat:"事故問題請求管理",q:"第 8.6.3 條，當問題根本原因已識別但尚未永久解決時，應如何處理？",opts:["A. 繼續等待永久解決方案","B. 應決定措施來降低或消除問題對服務的衝擊；已知錯誤應加以記錄","C. 立即向客戶公告服務風險","D. 暫停受影響的服務"],ans:1,exp:"依第 8.6.3 條：當根本原因已被識別但問題尚未永久解決，組織應決定措施降低或消除問題對服務的衝擊。已知錯誤應加以記錄，且相關資訊應適度提供給其他服務管理活動。",src:"§ 8.6.3"},
+{id:135,cat:"事故問題請求管理",q:"第 8.6.2 條（服務請求管理），服務請求完成指引應提供給誰？",opts:["A. 只提供給管理階層","B. 提供給參與完成服務請求的人員","C. 只提供給外部供應商","D. 只提供給有存取權限的人員"],ans:1,exp:"依第 8.6.2 條：完成服務請求的指引（instructions for the fulfilment of service requests）應提供給參與完成服務請求的人員（persons involved in service request fulfilment）。",src:"§ 8.6.2"},
+{id:136,cat:"事故問題請求管理",q:"稽核員發現問題管理和事故管理完全獨立，事故資料從未被分析以識別問題。這直接違反哪個條款？",opts:["A. 8.6.1 事故管理","B. 8.6.3 問題管理（應分析事故資料和趨勢以識別問題）","C. 8.5.1 變更管理","D. 9.1 監視和量測"],ans:1,exp:"依第 8.6.3 條：組織應分析事故的資料和趨勢以識別問題。事故資料從未被分析，直接違反了問題管理中主動識別問題的要求。",src:"§ 8.6.3"},
+{id:137,cat:"事故問題請求管理",q:"第 8.6.3 條，問題解決的有效性應如何監視？",opts:["A. 只在問題完全解決時監視","B. 問題解決的有效性應依規劃之期間加以監視、審查與報告","C. 只在客戶投訴時監視","D. 只在年度稽核時監視"],ans:1,exp:"依第 8.6.3 條：依規劃之期間（at planned intervals），問題解決的有效性（effectiveness of problem resolution）應加以監視、審查與報告。",src:"§ 8.6.3"},
+{id:138,cat:"事故問題請求管理",q:"第 8.6.3 條，問題管理與變更管理的關鍵銜接點是什麼？",opts:["A. 問題管理完全獨立於變更管理","B. 解決問題所需的變更應按照變更管理政策進行管理","C. 問題管理直接授權執行變更","D. 問題由事故管理流程自動轉為變更"],ans:1,exp:"依第 8.6.3 條：解決問題所需的變更（changes needed for problem resolution）應按照變更管理政策（change management policy）進行管理。這是問題管理和變更管理之間的重要銜接點。",src:"§ 8.6.3"},
+{id:139,cat:"事故問題請求管理",q:"稽核員詢問組織如何確定事故優先順序，組織回答「由最資深的技術人員決定」，沒有明確準則。這違反什麼要求？",opts:["A. 沒有問題，資深技術人員最有判斷力","B. 違反 8.6.1 b) 條，優先排序應基於衝擊和緊急程度的考量","C. 這是改善機會，不是不符合","D. 只適用於重大事故的優先排序"],ans:1,exp:"依第 8.6.1 b) 條：事故的優先排序應「考量衝擊和緊急程度」（taking into consideration impact and urgency）。沒有明確的準則依靠個人判斷，違反了標準化的優先排序要求。",src:"§ 8.6.1 b)"},
+{id:140,cat:"事故問題請求管理",q:"第 8.6.2 條，服務請求的處理步驟為何？",opts:["A. 記錄和分類→排定優先順序→完成→結案","B. 只完成和結案","C. 先升級再記錄","D. 只有複雜請求才需要分類"],ans:0,exp:"依第 8.6.2 條：服務請求應：a) 記錄和分類；b) 排定優先順序；c) 完成（fulfilled）；d) 結案。服務請求的記錄應隨所採取的措施而更新。",src:"§ 8.6.2"},
+{id:141,cat:"事故問題請求管理",q:"稽核員發現重大事故發生後，沒有任何報告提交給最高管理階層，也沒有事後審查。這違反哪個要求？",opts:["A. 8.3.2（客戶關係管理）","B. 8.6.1（最高管理階層應被告知重大事故；解決後應報告和審查）","C. 9.4（服務報告）","D. 5.1（最高管理階層的承諾）"],ans:1,exp:"依第 8.6.1 條：最高管理階層應被告知（shall be kept informed of）重大事故。事故解決後，重大事故應加以報告和審查（shall be reported and reviewed），以識別改善機會。",src:"§ 8.6.1"},
+{id:142,cat:"事故問題請求管理",q:"第 8.7.3.3 條（資訊安全事故），資安事故的管理步驟是什麼？",opts:["A. 只需記錄和報告","B. 記錄和分類→考量資安風險排優先→必要時升級→解決→結案","C. 由 IT 主管單獨處理","D. 只需向監管機構報告"],ans:1,exp:"依第 8.7.3.3 條：資訊安全事故應：a) 記錄和分類；b) 考量資訊安全風險排定優先順序；c) 必要時升級；d) 解決；e) 結案。與一般事故的差異在於優先排序基礎是資安風險。",src:"§ 8.7.3.3"},
+{id:143,cat:"事故問題請求管理",q:"第 8.7.3.3 條，資安事故應如何分析和報告？",opts:["A. 只需提交給 IT 部門","B. 應分析類型、數量以及對 SMS/服務/關注方的衝擊；應報告與審查以識別改善機會","C. 只需記錄，不需分析","D. 只在重大資安事故後才分析"],ans:1,exp:"依第 8.7.3.3 條：組織應分析資訊安全事故的類型（type）、數量（volume）以及其對 SMS、服務和關注方的衝擊（impact）。應加以報告與審查，以識別改善機會。",src:"§ 8.7.3.3"},
+{id:144,cat:"事故問題請求管理",q:"已知錯誤資料庫在服務管理中的主要用途是什麼？",opts:["A. 取代問題管理流程","B. 記錄已知錯誤並讓其資訊（含解決方案）可適時提供給其他服務管理活動（如事故管理）","C. 只用於供應商溝通","D. 只用於技術文件管理"],ans:1,exp:"依第 8.6.3 條：已知錯誤應加以記錄（shall be recorded）。已知錯誤與問題解決方案的最新資訊應適度提供給其他服務管理活動。讓服務台在處理事故時可快速找到已知的解決方案。",src:"§ 8.6.3"},
+{id:145,cat:"事故問題請求管理",q:"問題管理的處理步驟（第 8.6.3 條），「盡可能解決（resolved if possible）」這個特殊措辭意味著什麼？",opts:["A. 問題不需要解決","B. 某些問題可能無法完全解決，但應盡力；若未解決，應記錄為已知錯誤並提供臨時解決方案","C. 只有 P1 問題才需要解決","D. 解決問題不是問題管理的目標"],ans:1,exp:"依第 8.6.3 條：問題應盡可能解決（d. resolved if possible）。「如果可能」暗示某些問題可能無法永久解決，此時組織應記錄為已知錯誤，並提供臨時解決方案（workaround）來降低對服務的衝擊。",src:"§ 8.6.3 d)"},
+{id:146,cat:"事故問題請求管理",q:"第 8.6.1 條，重大事故應依據什麼分類和管理？",opts:["A. 只依 IT 主管的判斷","B. 依據文件化程序（documented procedure）","C. 只依事故嚴重程度","D. 只依客戶要求"],ans:1,exp:"依第 8.6.1 條：重大事故應依據文件化程序（according to a documented procedure）加以分類與管理。這要求事先定義明確的文件化流程，而非臨時應對。",src:"§ 8.6.1"},
+{id:147,cat:"事故問題請求管理",q:"第 8.6.1 條，事故紀錄應何時更新？",opts:["A. 只在事故結案時更新","B. 應隨所採取的措施（actions taken）而更新","C. 每 24 小時更新一次","D. 只在客戶要求時更新"],ans:1,exp:"依第 8.6.1 條：事故紀錄應隨所採取的措施（updated with actions taken）而更新。這確保了完整的事故歷程記錄。",src:"§ 8.6.1"},
+{id:148,cat:"事故問題請求管理",q:"稽核員詢問一件同一症狀事故已發生 5 次，為何沒有問題記錄。IT 主管說「每次都解決了，不需要建問題」。這反映什麼問題？",opts:["A. 合理，事故解決了就不需要問題管理","B. 混淆事故解決（workaround）和根本原因分析的概念，違反 8.6.3 條趨勢分析要求","C. 只是改善機會","D. 只有 10 次以上才需要建問題"],ans:1,exp:"第 8.6.3 條要求分析事故資料和趨勢以識別問題。相同症狀重複 5 次是明顯的趨勢，應已識別為問題並進行根因分析。「事故解決了就沒問題」混淆了 workaround（臨時解決）和根本原因分析的概念。",src:"§ 8.6.3"},
+{id:149,cat:"事故問題請求管理",q:"沒有任何「完成服務請求的指引」文件，這直接違反哪個條款要求？",opts:["A. 7.5.4 文件化資訊","B. 8.6.2（完成指引應提供給參與完成的人員）","C. 7.2 職能","D. 8.2.2 服務規劃"],ans:1,exp:"依第 8.6.2 條：完成服務請求的指引（instructions for the fulfilment of service requests）應提供給參與完成服務請求的人員。這是明確要求，沒有指引文件是不符合事項。",src:"§ 8.6.2"},
+{id:150,cat:"事故問題請求管理",q:"第 8.6.3 條，已知錯誤和問題解決方案的資訊應如何提供給其他流程？",opts:["A. 只提供給問題管理員","B. 最新資訊應適度提供給其他服務管理活動","C. 只在正式報告中提及","D. 只提供給最高管理階層"],ans:1,exp:"依第 8.6.3 條：已知錯誤與問題解決方案的最新資訊應適度提供（shall be made available）給其他服務管理活動。這支援了問題管理與其他流程（如事故管理、服務台）的整合。",src:"§ 8.6.3"},
+
+// ── 服務保證與績效評估 151-175 ──────────────────────────
+{id:151,cat:"服務保證",q:"第 8.7.1 條（服務可用性管理），組織應依規劃之期間執行哪兩項工作？",opts:["A. 評估可用性風險並文件化；決定可用性要求和目標","B. 只監視服務可用性","C. 只更新服務持續計畫","D. 只向客戶報告可用性績效"],ans:0,exp:"依第 8.7.1 條：服務可用性的風險應依規劃之期間加以評估與文件化。組織應決定服務可用性要求和目標，考量業務要求、服務要求、SLA 和風險。",src:"§ 8.7.1"},
+{id:152,cat:"服務保證",q:"第 8.7.2 條（服務持續性管理），服務持續計畫應包含哪五個要素？",opts:["A. 啟動準則和責任、重大損失時的程序、可用性目標、服務復原要求、恢復正常的程序","B. IT 設備採購計畫和人員招募計畫","C. 只需包含備援系統的技術規格","D. 保險理賠程序和法律責任說明"],ans:0,exp:"依第 8.7.2 條：服務持續計畫應包含：a) 啟動準則和責任；b) 重大服務損失時應實作的程序；c) 計畫啟動時的可用性目標；d) 服務復原要求；e) 恢復正常工作狀態的程序。",src:"§ 8.7.2"},
+{id:153,cat:"服務保證",q:"第 8.7.2 條，服務持續計畫何時必須重新測試？",opts:["A. 每次執行計畫後","B. 服務環境發生重大變更後","C. 只有在客戶要求時","D. 每三年固定一次"],ans:1,exp:"依第 8.7.2 條：服務持續計畫應在服務環境發生重大變更後（re-tested after major changes to the service environment）重新測試。",src:"§ 8.7.2"},
+{id:154,cat:"服務保證",q:"第 8.7.2 條，服務持續計畫在何種情況下應確保可存取？",opts:["A. 只有在正常辦公時間內","B. 當無法到達正常服務地點時，計畫和聯繫人列表仍應可存取","C. 只有 IT 主管需要知道存放位置","D. 只需儲存在公司主要伺服器上"],ans:1,exp:"依第 8.7.2 條：當無法到達正常服務地點時（when access to the normal service location is prevented），服務持續性計畫和聯繫人列表應可存取。",src:"§ 8.7.2"},
+{id:155,cat:"服務保證",q:"第 8.7.3.2 條（資訊安全控制措施），決定應如何文件化？",opts:["A. 只需口頭授權","B. 資訊安全控制措施之決定應文件化","C. 所有控制措施均需外部稽核機構核准","D. 只有高等級的控制措施才需文件化"],ans:1,exp:"依第 8.7.3.2 條：資訊安全控制措施應決定、實作和運作以支持資安政策並因應已識別的資安風險。決定應文件化（Decisions about information security controls shall be documented）。",src:"§ 8.7.3.2"},
+{id:156,cat:"服務保證",q:"第 8.7.1 條，服務可用性要求和目標應如何維護？",opts:["A. 只需口頭確認","B. 應文件化並維護","C. 只在 SLA 中提及","D. 只在服務目錄中記錄"],ans:1,exp:"依第 8.7.1 條：服務可用性要求和目標應文件化並維護（shall be documented and maintained）。",src:"§ 8.7.1"},
+{id:157,cat:"服務保證",q:"第 8.7.2 條，服務持續計畫測試的測試結果有何要求？",opts:["A. 口頭報告即可","B. 測試結果應予以記錄（shall be recorded）","C. 只需提交給最高管理階層","D. 只需提交給外部稽核員"],ans:1,exp:"依第 8.7.2 條：服務持續計畫的測試結果應予以記錄（The results of the tests shall be recorded）。稽核員應確認測試記錄的存在。",src:"§ 8.7.2"},
+{id:158,cat:"服務保證",q:"稽核員詢問服務持續性管理，組織聲稱「去年執行了桌面演練」，但無法提供任何演練記錄。稽核員應如何處理？",opts:["A. 接受口頭陳述","B. 記錄為不符合，8.7.2 條要求測試結果應予以記錄","C. 要求組織重新執行演練","D. 記錄為改善機會"],ans:1,exp:"第 8.7.2 條明確要求：測試結果應予以記錄（The results of the tests shall be recorded）。無法提供記錄，無法確認測試是否真正執行，且不符合記錄要求，應記錄為不符合事項。",src:"§ 8.7.2"},
+{id:159,cat:"服務保證",q:"第 8.7.3.1 條（資訊安全政策），資訊安全政策應傳達給哪些對象？",opts:["A. 只有 IT 部門人員","B. 組織、客戶和使用者、外部/內部供應商和其他關注方的適當人員","C. 只有最高管理階層","D. 只有持有資安資格的人員"],ans:1,exp:"依第 8.7.3.1 條：組織應將符合資訊安全政策的重要性傳達給：a) 組織；b) 客戶和使用者；c) 外部供應商、內部供應商和其他關注方的適當人員。",src:"§ 8.7.3.1"},
+{id:160,cat:"服務保證",q:"第 8.7.2 條，服務持續計畫啟動後，組織應報告哪三項？",opts:["A. 只需恢復服務","B. 應報告原因（cause）、影響（impact）和復原情況（recovery）","C. 只需通知客戶","D. 只需更新計畫文件"],ans:1,exp:"依第 8.7.2 條：當服務持續計畫啟動後（when the service continuity plan(s) has been invoked），組織應報告原因、影響和復原情況（shall report on the cause, impact and recovery）。",src:"§ 8.7.2"},
+{id:161,cat:"績效評估與改善",q:"第 9.2.1 條（內部稽核），內部稽核應提供關於 SMS 的哪些資訊？",opts:["A. 只評估 IT 系統的技術績效","B. SMS 是否符合組織本身要求和本標準要求，以及是否有效實作和維持","C. 只評估供應商的績效","D. 只評估員工的技能和知識"],ans:1,exp:"依第 9.2.1 條：內部稽核應提供 SMS 是否：a) 符合：1) 組織本身對 SMS 的要求；2) 本標準的要求；b) 是否有效實作和維持。",src:"§ 9.2.1"},
+{id:162,cat:"績效評估與改善",q:"第 9.2.2 條，制定稽核計畫時應考量哪三個因素？",opts:["A. IT 預算、人員數量、設備老化程度","B. 所關注流程的重要性、影響組織的變更、前次稽核的結果","C. 客戶滿意度、供應商評分、SLA 達成率","D. 最高管理階層偏好、客戶要求、法規時程"],ans:1,exp:"依第 9.2.2 a) 條：稽核計畫應考量：1) 所關注流程的重要性；2) 影響組織的變更；3) 前次稽核的結果。",src:"§ 9.2.2"},
+{id:163,cat:"績效評估與改善",q:"第 9.3 條（管理審查），審查的輸入不包含以下哪一項？",opts:["A. 客戶和其他關注方的回饋","B. 不符合事項和矯正措施趨勢","C. 稽核員的個人薪酬建議","D. 可能影響 SMS 和服務的變更"],ans:2,exp:"第 9.3 條列舉的管理審查輸入包含：a) 前次議案狀態；b) 外部/內部議題變更；c) SMS 績效資訊（含不符合/矯正措施趨勢、監視量測結果、稽核結果）；d) 改善機會；e) 客戶/關注方回饋；f) 政策遵循性；g) 目標達成；h) 服務績效；i-l) 等。稽核員薪酬不在此列。",src:"§ 9.3"},
+{id:164,cat:"績效評估與改善",q:"第 9.4 條（服務報告），服務報告應包含什麼特別要素？",opts:["A. 只需包含財務數據","B. 服務管理績效與有效性的資訊，且應包含趨勢（trends）","C. 只需包含 SLA 達成率","D. 只需包含事故統計數據"],ans:1,exp:"依第 9.4 條：服務報告應依 SMS 活動和服務交付資訊產出。服務報告應包含趨勢（trends）。組織應依報告發現做出決策並採取措施，且應向關注方傳達。",src:"§ 9.4"},
+{id:165,cat:"績效評估與改善",q:"第 10.1 條（矯正措施），不符合事項發生時，組織採取行動的正確步驟是什麼？",opts:["A. 直接實作矯正措施","B. 反應不符合→評估消除原因的需要→實作行動→審查有效性→必要時變更 SMS","C. 先向客戶道歉再處理","D. 立即停止所有相關服務"],ans:1,exp:"依第 10.1.1 條：a) 反應不符合（控制/矯正/處理後果）；b) 評估消除原因的需要（審查/決定原因/決定是否有類似情況）；c) 實作所需行動；d) 審查矯正措施有效性；e) 必要時變更 SMS。",src:"§ 10.1.1"},
+{id:166,cat:"績效評估與改善",q:"第 10.2 條（持續改善），評估改善機會的準則應包含什麼？",opts:["A. 只考量成本效益","B. 改善與服務管理目標的一致性","C. 只考量客戶滿意度","D. 只考量技術可行性"],ans:1,exp:"依第 10.2 條：評估準則應包含此改善與服務管理目標的一致性（alignment of the improvement with service management objectives）。改善機會應文件化，且已核准的改善活動應被管理。",src:"§ 10.2"},
+{id:167,cat:"績效評估與改善",q:"第 9.3 條，管理審查的輸出應包含什麼？",opts:["A. 員工績效評估結果","B. 與持續改善機會相關的決策，以及任何對 SMS 及服務變更的需求","C. 新的服務開發提案","D. 供應商更換建議"],ans:1,exp:"依第 9.3 條：管理審查的輸出應包含與持續改善機會之決策，以及任何對 SMS 及服務變更之需求。組織應保存文件化資訊作為管理審查結果之證據。",src:"§ 9.3"},
+{id:168,cat:"績效評估與改善",q:"稽核員發現過去三次管理審查記錄均未涵蓋第 9.3 c)2) 要求的「監視和量測結果」。這是什麼類型的發現？",opts:["A. 改善機會，因為審查仍然進行了","B. 不符合：9.3 條明確列舉的必要審查輸入未被涵蓋","C. 稽核觀察","D. 不需要記錄，只需口頭提醒"],ans:1,exp:"第 9.3 條明確列舉管理審查必須考量的輸入，包含 c)2) 監視和量測的結果。三次審查均未涵蓋此必要輸入，是明確的不符合事項。",src:"§ 9.3"},
+{id:169,cat:"績效評估與改善",q:"第 10.1.2 條要求組織保留文件化資訊作為哪些事項的證據？",opts:["A. 只保留矯正措施的結果","B. 不符合項目的性質及後續採取的所有措施；以及所有矯正措施的結果","C. 只保留稽核發現","D. 只保留客戶投訴記錄"],ans:1,exp:"依第 10.1.2 條：組織應保存文件化資訊，以作為：a) 不符合項目之本質及後續採取之所有措施；b) 所有矯正措施之結果。",src:"§ 10.1.2"},
+{id:170,cat:"績效評估與改善",q:"第 9.1 條（監視、量測、分析和評估），組織應決定哪四件事？",opts:["A. 需監控和量測的內容；量測方法；執行時間；分析和評估時間","B. 只需決定 KPI","C. 只需決定量測頻率","D. 只需決定負責人員"],ans:0,exp:"依第 9.1 條：組織應決定：a) 什麼需要監控和量測；b) 量測/分析/評估的方法；c) 執行監督及量測之時間；d) 監督及量測結果應分析及評估之時間。",src:"§ 9.1"},
+{id:171,cat:"績效評估與改善",q:"供需與容量管理 — 第 8.4.3 條（容量管理），容量規劃應包含哪三個面向？",opts:["A. 當前和預測容量（基於服務需求）；對達成SLT/可用性/持續性要求的容量衝擊；容量變更時程和閾值","B. 硬體採購清單、軟體授權、人員招募計畫","C. 只需監視當前使用率","D. 供應商容量保證、備援系統規格、災難復原計畫"],ans:0,exp:"依第 8.4.3 條：容量規劃應包含：a) 基於服務需求的當前和預測容量；b) 對達成議定 SLT、可用性和持續性要求的容量預期衝擊；c) 服務容量變更的時程和閾值（timescales and thresholds）。",src:"§ 8.4.3"},
+{id:172,cat:"績效評估與改善",q:"第 8.4.2 條（需求管理），組織應依規劃之期間執行哪兩項工作？",opts:["A. 決定當前需求並預測未來需求；監視和報告服務的需求和消費狀況","B. 更新服務目錄和調整 SLA","C. 審查外部供應商績效和更新契約","D. 執行內部稽核和召開管理審查"],ans:0,exp:"依第 8.4.2 條：依規劃之期間，組織應：a) 決定當前服務需求並預測（forecast）未來服務需求；b) 監視和報告服務的需求和消費狀況。",src:"§ 8.4.2"},
+{id:173,cat:"績效評估與改善",q:"稽核員發現組織從未做過服務需求預測，只管理當前需求。這直接違反哪個條款？",opts:["A. 8.4.1 服務預算和會計","B. 8.4.2 需求管理（應決定當前需求並預測未來需求）","C. 8.4.3 容量管理","D. 8.7.1 服務可用性管理"],ans:1,exp:"依第 8.4.2 a) 條：組織應決定當前服務需求並預測（forecast）未來服務需求。從未做過未來需求預測，直接違反此條款。",src:"§ 8.4.2 a)"},
+{id:174,cat:"績效評估與改善",q:"第 8.4.1 條備註說明，服務的預算和會計排除了什麼？",opts:["A. 人力成本","B. 收費（charging），以確保適用於所有組織","C. 技術成本","D. 外部供應商費用"],ans:1,exp:"依第 8.4.1 條備註：本標準中服務的預算和會計不包括收費（excludes charging），以確保適用於所有組織（包含不向客戶收費的組織）。",src:"§ 8.4.1 Note"},
+{id:175,cat:"績效評估與改善",q:"第 9.3 條，管理審查應多久執行一次？",opts:["A. 每月一次","B. 每季一次","C. 依規劃之期間（at planned intervals），以確保 SMS 持續適切性、合宜性和有效性","D. 只在有重大事故後執行"],ans:2,exp:"依第 9.3 條：最高管理階層應於規劃之期間（at planned intervals）審查組織的 SMS 和服務，以確保其持續的適切性（suitability）、合宜性（adequacy）和有效性（effectiveness）。",src:"§ 9.3"},
+
+// ── 稽核實務 176-200 ──────────────────────────────────
+{id:176,cat:"稽核實務",q:"稽核員驗證 SLA 是否被實際監視和執行，最有效的客觀證據是什麼？",opts:["A. 查閱服務管理政策文件","B. 要求提供定期 SLA 績效報告和對未達標情況的跟進記錄","C. 查看組織的 IT 設備清冊","D. 詢問最高管理階層對 SLA 的了解程度"],ans:1,exp:"稽核員應收集客觀證據。SLA 是否被實際監視，最直接的證據是定期產生的 SLA 績效報告（records of monitoring）以及對未達標情況的跟進記錄。僅有政策文件或口頭陳述不足以佐證實際執行。",src:"ISO 19011:2018；§ 8.3.3"},
+{id:177,cat:"稽核實務",q:"稽核員發現組織聲稱執行了問題管理，但無法提供任何問題記錄或已知錯誤清單。應如何處理？",opts:["A. 接受口頭說明，記錄為改善機會","B. 記錄為不符合，缺乏符合 8.6.3 條要求的文件化證據","C. 要求組織在兩週內補齊文件再評估","D. 詢問更多員工確認是否真的執行"],ans:1,exp:"ISO 20000-1 第 8.6.3 條明確要求問題應被記錄和分類，且已知錯誤應加以記錄。無法提供記錄是明確的不符合事項（不符合 7.5.4 l 保留符合性證據的要求）。稽核員應依客觀證據判斷。",src:"§ 8.6.3, 7.5.4 l)"},
+{id:178,cat:"稽核實務",q:"稽核訪談中，被稽核方對某流程的描述與書面程序文件不一致。稽核員應如何處理？",opts:["A. 採信書面文件，忽略口頭說明","B. 採信口頭說明，因為這反映實際做法","C. 追加觀察和進一步訪談以蒐集更多客觀證據，再做判斷","D. 立即記錄為不符合事項"],ans:2,exp:"稽核員應收集充分、適當的稽核證據後才做判斷。文件與實際描述不一致本身是一個信號，需要追加觀察（如流程執行記錄、系統截圖等）來確認實際做法是否符合標準要求，才能正確分類發現。",src:"ISO 19011:2018 稽核原則"},
+{id:179,cat:"稽核實務",q:"稽核員應查驗哪些記錄以確認變更管理的有效性？",opts:["A. 變更請求記錄的趨勢分析報告","B. 只需查看已核准的變更清單","C. 只需查看緊急變更記錄","D. 變更請求只需口頭批准，不需要書面記錄"],ans:0,exp:"依第 8.5.1.3 條：變更要求應依規劃期間進行分析以偵測趨勢，結果與結論應記錄和審查以識別改善機會。稽核員應查驗趨勢分析記錄，這是變更管理有效性的重要指標。",src:"§ 8.5.1.3"},
+{id:180,cat:"稽核實務",q:"查驗容量管理是否符合要求，最有力的客觀證據是什麼？",opts:["A. IT 主管的口頭說明","B. 系統資源使用率趨勢報告、容量規劃文件及容量警示閾值設定記錄","C. 最近一次採購的伺服器發票","D. 員工對系統速度的問卷調查"],ans:1,exp:"容量管理（8.4.3）要求監視容量使用情況、分析容量和績效數據，以及規劃容量（含閾值）。最有力的證據是定期產出的趨勢報告（records）和容量規劃文件（documented plan），而非口頭說明或間接證據。",src:"§ 8.4.3"},
+{id:181,cat:"稽核實務",q:"稽核發現的分類中，哪種最嚴重，代表系統性缺失？",opts:["A. 稽核觀察（Observation）","B. 改善機會（Opportunity for Improvement）","C. 輕微不符合（Minor Nonconformity）","D. 重大不符合（Major Nonconformity）"],ans:3,exp:"重大不符合事項（Major NC）代表管理系統缺失，可能嚴重影響服務交付或標準符合性，通常需要在規定時間內提出矯正措施計畫。這是最嚴重的稽核發現分類，可能導致認證不被授予或被暫停。",src:"APMG ISO 20000 稽核員課程；ISO 19011:2018"},
+{id:182,cat:"稽核實務",q:"稽核員發現服務管理計畫存在但已三年未更新，且服務清單與實際服務不符。這屬於什麼稽核發現？",opts:["A. 稽核觀察","B. 改善機會","C. 不符合（違反 6.3 服務清單要求及文件化資訊維護要求）","D. 不需記錄，計畫文件存在就足夠"],ans:2,exp:"服務管理計畫的維護（6.3）和文件化資訊的控制（7.5.3.1）均要求資訊保持適用性。計畫三年未更新且服務清單不準確，違反 6.3 a)（服務清單要求）和文件化資訊維護的要求，應記錄為不符合事項。",src:"§ 6.3, 7.5.3"},
+{id:183,cat:"稽核實務",q:"APMG 認證架構下，「監視稽核（Surveillance Audit）」的主要目的是什麼？",opts:["A. 每次都重新評估整個 SMS","B. 在認證周期中確認組織持續符合標準要求","C. 評估組織的財務健全性","D. 更新稽核員的個人資格"],ans:1,exp:"監視稽核是在認證週期（通常三年）中定期執行（通常每年一次），目的是確認組織持續符合 ISO 20000-1 的要求，並非每次都完整重新評估整個 SMS。",src:"APMG ISO 20000 認證架構"},
+{id:184,cat:"稽核實務",q:"稽核員應如何確認組織是否達到第 7.5.4 條的文件要求？",opts:["A. 只需詢問文件管理員","B. 逐一確認 7.5.4 列舉的必要文件（如 SMS 範圍、SLA、服務目錄、變更管理政策等）是否存在且為最新版本","C. 只需查看服務管理計畫","D. 只需查看 SMS 範圍聲明"],ans:1,exp:"第 7.5.4 條提供了 SMS 的關鍵文件清單（a 至 l 項）。稽核員應逐一確認這些文件的存在性、版本控制和適用性，包括 SMS 範圍、政策與目標、服務管理計畫、SLA、服務目錄、服務持續計畫等。",src:"§ 7.5.4"},
+{id:185,cat:"稽核實務",q:"稽核員驗證服務持續計畫符合性的關鍵查驗點是什麼？",opts:["A. 計畫文件的頁數","B. 計畫包含五個要素；有測試記錄；重大環境變更後有重新測試記錄；無法到達正常地點時仍可存取","C. 計畫由 CEO 簽署","D. 計畫每年更新一次"],ans:1,exp:"服務持續性管理（8.7.2）的關鍵稽核點：1) 計畫包含五個要素（a-e）；2) 依計畫之期間有測試記錄；3) 重大環境變更後有重新測試；4) 無法到達正常地點時計畫仍可存取（accessible）；5) 計畫啟動後有報告（原因/影響/復原）。",src:"§ 8.7.2"},
+{id:186,cat:"稽核實務",q:"稽核員在差距分析（Gap Analysis）中，發現組織的事故管理和問題管理流程完全獨立，沒有趨勢分析機制。這代表哪個等級的缺失？",opts:["A. 稽核觀察","B. 改善機會","C. 不符合（違反 8.6.3 條應分析事故趨勢以識別問題的要求）","D. 不構成任何稽核發現"],ans:2,exp:"依第 8.6.3 條：組織應分析事故的資料和趨勢以識別問題。完全沒有趨勢分析機制，是直接違反此明確要求的不符合事項，而非僅僅是改善機會。",src:"§ 8.6.3"},
+{id:187,cat:"稽核實務",q:"稽核員應如何確認組織滿足第 8.2.3.1 條的可歸責性要求？",opts:["A. 只需確認組織有供應商清單","B. 確認組織對各方提供的服務/元件/流程有監控記錄，且組織保留了介入和決策的能力","C. 只需確認供應商有 ISO 認證","D. 只需確認供應商契約存在"],ans:1,exp:"第 8.2.3.1 條要求組織對標準要求和服務交付保留最終可歸責性。稽核員應確認：1) 組織對各方提供的服務/元件/流程（a/b/c 項）有文件化記錄；2) 有實際的監控機制和績效量測記錄；3) 組織保留了介入和決策的能力。",src:"§ 8.2.3.1"},
+{id:188,cat:"稽核實務",q:"稽核員查驗 SMS 有效性時，以下哪種方法最能提供客觀證據？",opts:["A. 只詢問最高管理階層","B. 結合文件審查、人員訪談和流程觀察，並以記錄和量測結果作為客觀證據","C. 只查看認證機構的上次稽核報告","D. 只進行員工問卷調查"],ans:1,exp:"有效的稽核應結合多種方法：文件審查（policies, procedures, records）、人員訪談（多個層級）、流程觀察（實際執行情況），並以記錄和量測結果作為客觀證據。單一方法容易產生偏差。",src:"ISO 19011:2018 稽核方法"},
+{id:189,cat:"稽核實務",q:"稽核員完成初始稽核後，向組織報告了 3 個不符合事項，其中 2 個是輕微不符合，1 個是重大不符合。組織應優先處理哪個？",opts:["A. 優先處理最容易解決的不符合","B. 優先處理重大不符合，因為它代表最嚴重的缺失，並可能影響認證結果","C. 按照數字順序處理","D. 讓組織自行決定優先順序"],ans:1,exp:"重大不符合（Major NC）代表最嚴重的系統性缺失，可能影響認證授予。組織應優先識別重大不符合的根本原因，制定矯正措施計畫，並在規定時限內回覆。輕微不符合也需要處理，但通常有更多時間。",src:"APMG ISO 20000 稽核員課程"},
+{id:190,cat:"稽核實務",q:"稽核員評估組織是否符合第 8.3.2 條的客戶滿意度量測要求，應查驗哪些證據？",opts:["A. 只確認組織有做過一次滿意度調查","B. 確認有定期（規劃之期間）的調查記錄、使用了代表性樣本、有結果分析報告、有識別改善機會的記錄","C. 只需要客戶的口頭反饋","D. 只需要 NPS 分數"],ans:1,exp:"第 8.3.2 條要求：依規劃之期間（定期）執行、使用代表性樣本（not 全體）、結果應分析和審查、識別改善機會和報告。稽核員應查驗所有這些要素的證據。",src:"§ 8.3.2"},
+{id:191,cat:"稽核實務",q:"稽核員查驗組態管理時，發現 CMDB 中有大量 CI 的「與其他 CI 的關係」欄位為空白，且最後更新日期為 2 年前。這代表什麼？",opts:["A. 可接受的，關係欄位不是必要的","B. 不符合：第 8.2.6 條要求 CI 資訊應包含與其他 CI 的關係，且應於 CI 變更部署後更新","C. 只是資料品質問題，不構成不符合","D. 只需要核心 CI 的關係資訊"],ans:1,exp:"依第 8.2.6 條：每個 CI 的組態資訊應包含與其他 CI 的關係（d 項），且組態資訊應於 CI 變更部署後更新。關係欄位空白且 2 年未更新，是明確的不符合事項。",src:"§ 8.2.6"},
+{id:192,cat:"稽核實務",q:"稽核員發現管理審查記錄沒有記載任何有關「服務等級目標達成情況」的討論。依第 9.3 條，這構成什麼？",opts:["A. 可接受，服務績效只需在服務報告中提及","B. 不符合：9.3 h) 條要求管理審查應涵蓋服務的績效","C. 只是改善機會","D. 不構成任何發現"],ans:1,exp:"依第 9.3 h) 條：管理審查應包含服務的績效（performance of the services）的考量。未涵蓋此必要輸入是明確的不符合事項。",src:"§ 9.3 h)"},
+{id:193,cat:"稽核實務",q:"以下哪種情況最適合記錄為「改善機會（OFI）」而非「不符合事項」？",opts:["A. 組織完全沒有問題管理流程","B. 組織的問題管理流程存在且運作，但趨勢分析報告只有年度一次，建議可增加至季度","C. 組織的 SLA 缺少工作負荷限制","D. 組織沒有服務持續計畫"],ans:1,exp:"改善機會（OFI）是指組織符合要求，但有可以做得更好的地方。問題管理流程存在且運作（符合要求），但頻率可以增加（改善空間）適合記錄為 OFI。其他選項均是直接違反標準要求的不符合事項。",src:"稽核發現分類原則"},
+{id:194,cat:"稽核實務",q:"稽核員發現組織有文件化的服務要求，但 SLA 的服務等級目標與服務要求中的要求不一致。這反映哪個問題？",opts:["A. 可以接受，兩份文件的目的不同","B. 不符合：第 8.3.3 條要求 SLA 應基於文件化的服務需求建立，不一致表示兩者未有效整合","C. 只需更新 SLA 即可","D. 只是文件格式問題"],ans:1,exp:"依第 8.3.3 條：SLA 應基於文件化服務需求（based on the documented service requirements）建立。服務要求與 SLA 不一致，違反了此要求，並可能導致 SLA 無法真正反映客戶的實際需求。",src:"§ 8.3.3"},
+{id:195,cat:"稽核實務",q:"在 APMG 認證架構中，組織申請認證前建議先執行什麼？",opts:["A. 直接提交申請","B. 執行預稽核（Pre-audit）或差距分析（Gap Analysis）以評估準備狀態","C. 先取得 ISO 9001 認證","D. 先通過 APMG Foundation 考試"],ans:1,exp:"APMG Auditor 課程訓練稽核員如何協助認證準備，其中包括執行預稽核（pre-audit）和差距分析（gap analysis）以識別不符合項目和改善機會，幫助組織在正式認證前充分準備。",src:"APMG ISO 20000 Auditor 課程大綱"},
+{id:196,cat:"稽核實務",q:"稽核員與最高管理階層訪談，詢問其對服務管理政策的了解，最高管理階層無法說明政策的主要承諾。這可能涉及哪些不符合？",opts:["A. 沒有不符合，最高管理階層不需要了解政策細節","B. 可能涉及 5.2.2 b)（政策應在組織內部溝通）和 5.1（最高管理階層的承諾）","C. 只涉及 7.3 認知","D. 只涉及 5.2.1 政策內容"],ans:1,exp:"依第 5.2.2 b) 條：政策應在組織內部進行溝通。最高管理階層無法說明政策主要承諾，可能違反 5.2.2 b) 的溝通要求，也與 5.1 最高管理階層應展現的領導承諾不一致。",src:"§ 5.2.2, 5.1"},
+{id:197,cat:"稽核實務",q:"ISO 20000 稽核員和 ISO 27001 稽核員在稽核思維上最主要的差異是什麼？",opts:["A. 兩者完全相同","B. 27001 稽核員關注「資訊資產的保護和控制措施」；20000 稽核員關注「服務生命週期的有效管理和客戶價值交付」","C. 20000 稽核員需要更多技術知識","D. 27001 稽核員需要了解更多法律法規"],ans:1,exp:"27001 稽核員的核心思維是：資訊資產的機密性、完整性、可用性，以及相關控制措施的有效性。20000 稽核員的核心思維是：服務從規劃、設計、轉移、交付到改善的完整生命週期管理，以及向客戶交付價值。",src:"APMG ISO 20000 Auditor 課程"},
+{id:198,cat:"稽核實務",q:"稽核員發現組織的服務持續計畫存在，但從未進行過任何測試。依第 8.7.2 條，這是什麼類型的發現？",opts:["A. 改善機會，因為計畫已建立","B. 不符合：8.7.2 條要求應依據服務持續性要求於規劃之期間進行測試","C. 稽核觀察","D. 可接受，測試不是強制要求"],ans:1,exp:"依第 8.7.2 條：服務持續計畫應依據服務持續性要求於規劃之期間進行測試。「從未進行過任何測試」直接違反此「shall」要求，是明確的不符合事項，不僅僅是改善機會。",src:"§ 8.7.2"},
+{id:199,cat:"稽核實務",q:"稽核員應如何區分「稽核觀察」和「不符合事項」？",opts:["A. 稽核觀察比較嚴重","B. 稽核觀察通常指值得注意但未達不符合標準的情況；不符合事項是指未能達到標準明確要求（shall）的情況","C. 兩者是完全相同的","D. 由被稽核組織決定分類"],ans:1,exp:"不符合事項（Nonconformity）是指未符合標準中明確的「shall」要求。稽核觀察（Observation）通常指值得注意但未達不符合程度的情況，例如：符合要求但實際執行有些不一致、或有潛在風險但未違反要求。分類的準確性影響組織的改善行動和認證結果。",src:"ISO 19011:2018；APMG 稽核員課程"},
+{id:200,cat:"稽核實務",q:"以下哪個情境中，稽核員應記錄為「重大不符合」？",opts:["A. 組織的問題管理趨勢分析是每季而非每月執行","B. 組織完全沒有建立服務持續計畫，而此計畫是 7.5.4 d) 條的明確要求","C. 組織的服務目錄有一個服務的描述不夠詳細","D. 組織的客戶滿意度調查樣本數偏少"],ans:1,exp:"完全沒有建立服務持續計畫是明確違反 7.5.4 d) 條（SMS 文件化資訊必須包含服務持續計畫）和 8.7.2 條（組織應建立服務持續計畫）的重大缺失。服務持續計畫的缺失可能嚴重影響組織的服務持續能力，構成重大不符合。",src:"§ 7.5.4 d), 8.7.2"}
+];
+
+// ── Build combined pool ─────────────────────────────────
+// Official questions adapted to same schema as QS
+const OQ = OFFICIAL.map((o,i)=>({
+  id: 'O'+(i+1),
+  cat: 'Apmg認證與稽核架構',
+  isOfficial: true,
+  q: o.q_zh,
+  q_en: o.q_en,
+  opts: o.opts_zh,
+  opts_en: o.opts_en,
+  ans: o.ans,
+  exp: o.exp_zh,
+  exp_en: o.exp_en,
+  src: o.src
+}));
+
+// Add cat override based on content
+const catMap = {
+  'O1':'Apmg認證與稽核架構','O2':'服務組合與交付','O3':'組織全景與規劃',
+  'O4':'服務設計轉移變更','O5':'關係與協議管理','O6':'Apmg認證與稽核架構',
+  'O7':'Apmg認證與稽核架構','O8':'關係與協議管理','O9':'組織全景與規劃',
+  'O10':'績效評估與改善','O11':'術語定義','O12':'關係與協議管理',
+  'O13':'組織全景與規劃','O14':'Apmg認證與稽核架構','O15':'績效評估與改善',
+  'O16':'稽核實務','O17':'Apmg認證與稽核架構','O18':'標準範圍與應用',
+  'O19':'領導與支援','O20':'績效評估與改善','O21':'績效評估與改善',
+  'O22':'服務組合與交付','O23':'服務設計轉移變更','O24':'標準範圍與應用',
+  'O25':'領導與支援','O26':'績效評估與改善','O27':'服務組合與交付',
+  'O28':'稽核實務','O29':'服務保證','O30':'術語定義',
+  'O31':'Apmg認證與稽核架構','O32':'稽核實務','O33':'Apmg認證與稽核架構',
+  'O34':'術語定義','O35':'服務組合與交付','O36':'服務設計轉移變更',
+  'O37':'供需與容量管理','O38':'稽核實務','O39':'領導與支援',
+  'O40':'服務組合與交付'
+};
+OQ.forEach(q=>{ if(catMap[q.id]) q.cat=catMap[q.id]; });
+
+
+// ── CLAUSE FILL-IN QUESTIONS (30) ─────────────────────────────────────────
+const FILLIN=[
+{id:"F1",cat:"條文填空",isOfficial:false,
+ q_en:"Clause 1.1 — Fill in the blank: This document specifies requirements for an organization to establish, implement, maintain and _____ an SMS.",
+ q:"條文 1.1 — 填空：本標準規定組織建立、實作、維持並 _____ SMS 的要求。",
+ opts_en:["audit","document","continually improve","measure"],
+ opts:["稽核","文件化","持續改善","量測"],ans:2,
+ exp_en:"Clause 1.1 verbatim: '…establish, implement, maintain and continually improve a service management system.' The four verbs are the core scope of the standard.",
+ exp:"依第 1.1 條：四個核心動詞為建立、實作、維持、持續改善。",src:"§ 1.1"},
+{id:"F2",cat:"條文填空",isOfficial:false,
+ q_en:"Clause 3.2.5 — Fill in the blank: An incident is an unplanned interruption, a reduction in quality, or an event that has not yet _____ the service to the customer.",
+ q:"條文 3.2.5 — 填空：事故為服務非計畫中斷、品質降低，或尚未 _____ 客戶服務的事件。",
+ opts_en:["restored","impacted","escalated","resolved"],
+ opts:["恢復","影響","升級","解決"],ans:1,
+ exp_en:"Clause 3.2.5 verbatim: '…or an event that has not yet impacted the service to the customer or user.' This 'potential incident' is a common exam trap.",
+ exp:"依第 3.2.5 條：包含「尚未影響（impacted）」客戶服務的事件，即潛在事故。常見考題陷阱。",src:"§ 3.2.5"},
+{id:"F3",cat:"條文填空",isOfficial:false,
+ q_en:"Clause 3.2.9 — Fill in the blank: A known error is a problem that has an identified _____ or a method of reducing or eliminating its impact on a service.",
+ q:"條文 3.2.9 — 填空：已知錯誤是已識別出 _____ 或可減少/消除其對服務衝擊方法的問題。",
+ opts_en:["workaround","root cause","owner","solution"],
+ opts:["暫時解法","根本原因","擁有者","解決方案"],ans:1,
+ exp_en:"Clause 3.2.9 verbatim: 'problem that has an identified root cause or a method of reducing or eliminating its impact on a service.'",
+ exp:"依第 3.2.9 條：已識別出「根本原因（root cause）」或有方法減少/消除衝擊的問題。",src:"§ 3.2.9"},
+{id:"F4",cat:"條文填空",isOfficial:false,
+ q_en:"Clause 4.3 — Fill in the blank: The organization shall determine the _____ and applicability of the SMS to establish its scope.",
+ q:"條文 4.3 — 填空：組織應決定 SMS 的 _____ 和適用性以建立其範疇。",
+ opts_en:["boundaries","objectives","processes","policies"],
+ opts:["邊界","目標","流程","政策"],ans:0,
+ exp_en:"Clause 4.3 verbatim: 'The organization shall determine the boundaries and applicability of the SMS to establish its scope.'",
+ exp:"依第 4.3 條：組織應決定 SMS 的「邊界（boundaries）和適用性（applicability）」。",src:"§ 4.3"},
+{id:"F5",cat:"條文填空",isOfficial:false,
+ q_en:"Clause 5.1 — Fill in the blank: Top management shall demonstrate leadership by ensuring the SMS achieves its _____.",
+ q:"條文 5.1 — 填空：最高管理階層應確保 SMS 達成其 _____ 以展現領導力。",
+ opts_en:["service level targets","intended outcome(s)","audit objectives","documented information"],
+ opts:["服務等級目標","預期成果","稽核目標","文件化資訊"],ans:1,
+ exp_en:"Clause 5.1 i) verbatim: '…ensuring that the SMS achieves its intended outcome(s).'",
+ exp:"依第 5.1 i) 條：確保 SMS 達成其「預期成果（intended outcome(s)）」。",src:"§ 5.1 i)"},
+{id:"F6",cat:"條文填空",isOfficial:false,
+ q_en:"Clause 6.3 g) — Fill in the blank: The service management plan shall include the _____ used to deliver the services.",
+ q:"條文 6.3 g) — 填空：服務管理計畫應包含用於交付服務的 _____。",
+ opts_en:["budget allocated","technology","customer list","audit schedule"],
+ opts:["分配的預算","技術","客戶清單","稽核排程"],ans:1,
+ exp_en:"Clause 6.3 g) verbatim: 'The service management plan shall include…the technology used to deliver the services.'",
+ exp:"依第 6.3 g) 條：服務管理計畫應包含「用於交付服務的技術（technology）」。",src:"§ 6.3 g)"},
+{id:"F7",cat:"條文填空",isOfficial:false,
+ q_en:"Clause 7.4 — Fill in the blank: The organization shall determine the need for internal and external _____ relevant to the SMS.",
+ q:"條文 7.4 — 填空：組織應決定與 SMS 相關的內部和外部 _____ 的需求。",
+ opts_en:["audits","communications","suppliers","documents"],
+ opts:["稽核","溝通","供應商","文件"],ans:1,
+ exp_en:"Clause 7.4 verbatim: 'The organization shall determine the need for internal and external communications relevant to the SMS.'",
+ exp:"依第 7.4 條：組織應決定與 SMS 相關的「溝通（communications）」需求。",src:"§ 7.4"},
+{id:"F8",cat:"條文填空",isOfficial:false,
+ q_en:"Clause 8.2.3 — Fill in the blank: The organization shall retain _____ for the requirements of ISO/IEC 20000-1 regardless of which party performs the activities.",
+ q:"條文 8.2.3 — 填空：無論哪一方執行活動，組織應保留對 ISO/IEC 20000-1 要求的 _____。",
+ opts_en:["responsibility","ownership","accountability","control"],
+ opts:["責任","所有權","可歸責性","控制"],ans:2,
+ exp_en:"Clause 8.2.3.1 verbatim: 'The organization shall retain accountability for the requirements…regardless of which party performs the activities.' Accountability ≠ responsibility.",
+ exp:"依第 8.2.3.1 條：組織應保留「可歸責性（accountability）」，注意 accountability ≠ responsibility。",src:"§ 8.2.3.1"},
+{id:"F9",cat:"條文填空",isOfficial:false,
+ q_en:"Clause 8.2.6 — Fill in the blank: Configuration information shall be recorded to a level of detail appropriate to the _____ and type of services.",
+ q:"條文 8.2.6 — 填空：組態資訊應記錄到與服務的 _____ 和類型相稱的詳細程度。",
+ opts_en:["cost","criticality","complexity","capacity"],
+ opts:["成本","關鍵性","複雜性","容量"],ans:1,
+ exp_en:"Clause 8.2.6 verbatim: 'Configuration information shall be recorded to a level of detail appropriate to the criticality and type of services.'",
+ exp:"依第 8.2.6 條：組態資訊應記錄到與服務「關鍵性（criticality）」和類型相稱的詳細程度。",src:"§ 8.2.6"},
+{id:"F10",cat:"條文填空",isOfficial:false,
+ q_en:"Clause 8.3.2 — Fill in the blank: Service complaints shall be recorded, managed to _____, and reported.",
+ q:"條文 8.3.2 — 填空：服務抱怨應被記錄、管理至 _____，並進行報告。",
+ opts_en:["resolution","closure","satisfaction","escalation"],
+ opts:["解決","結案","滿意","升級"],ans:1,
+ exp_en:"Clause 8.3.2 verbatim: 'Service complaints shall be recorded, managed to closure, and reported.' Closure, not just resolution.",
+ exp:"依第 8.3.2 條：服務抱怨應管理至「結案（closure）」並報告。closure ≠ resolution。",src:"§ 8.3.2"},
+{id:"F11",cat:"條文填空",isOfficial:false,
+ q_en:"Clause 8.3.3 — Fill in the blank: For each service, the organization shall establish one or more SLAs based on the documented _____.",
+ q:"條文 8.3.3 — 填空：對於每項服務，組織應根據文件化的 _____ 建立一個或多個 SLA。",
+ opts_en:["customer requirements","service requirements","audit results","business objectives"],
+ opts:["客戶要求","服務要求","稽核結果","業務目標"],ans:1,
+ exp_en:"Clause 8.3.3 verbatim: '…establish one or more SLAs based on the documented service requirements.'",
+ exp:"依第 8.3.3 條：SLA 應基於文件化的「服務要求（service requirements）」建立。",src:"§ 8.3.3"},
+{id:"F12",cat:"條文填空",isOfficial:false,
+ q_en:"Clause 8.3.3 — Fill in the blank: Each SLA shall include service level targets, workload limits, and _____.",
+ q:"條文 8.3.3 — 填空：每份 SLA 應包含服務等級目標、工作負載限制和 _____。",
+ opts_en:["charging rates","exceptions","escalation paths","review frequency"],
+ opts:["收費費率","例外情況","升級路徑","審查頻率"],ans:1,
+ exp_en:"Clause 8.3.3 verbatim: 'The SLA shall include service level targets, workload limits, exceptions.' Exceptions is the third mandatory SLA element.",
+ exp:"依第 8.3.3 條：SLA 必須包含服務等級目標、工作負載限制和「例外情況（exceptions）」。",src:"§ 8.3.3"},
+{id:"F13",cat:"條文填空",isOfficial:false,
+ q_en:"Clause 8.3.4 — Fill in the blank: Disputes between the organization and the external supplier shall be recorded and managed to _____.",
+ q:"條文 8.3.4 — 填空：組織與外部供應商之間的爭議應被記錄並管理至 _____。",
+ opts_en:["arbitration","closure","resolution","escalation"],
+ opts:["仲裁","結案","解決","升級"],ans:1,
+ exp_en:"Clause 8.3.4 verbatim: 'Disputes…shall be recorded and managed to closure.' Mirrors the complaints requirement.",
+ exp:"依第 8.3.4 條：供應商爭議應管理至「結案（closure）」，與服務抱怨要求相互對應。",src:"§ 8.3.4"},
+{id:"F14",cat:"條文填空",isOfficial:false,
+ q_en:"Clause 8.4.1 — Fill in the blank: Budgeting and accounting for services does NOT include _____ for services.",
+ q:"條文 8.4.1 — 填空：服務的預算和核算「不包括」服務的 _____。",
+ opts_en:["planning","charging","monitoring","reporting"],
+ opts:["規劃","收費","監控","報告"],ans:1,
+ exp_en:"Clause 8.4.1 Note verbatim: 'Budgeting and accounting for services does not include charging for services.' Charging is explicitly OUT of scope.",
+ exp:"依第 8.4.1 條備註：預算和核算不包括「收費（charging）」。收費明確不在標準範疇內。",src:"§ 8.4.1 Note"},
+{id:"F15",cat:"條文填空",isOfficial:false,
+ q_en:"Clause 8.5.1 — Fill in the blank: A change management policy shall define categories of change, including _____ changes.",
+ q:"條文 8.5.1 — 填空：變更管理政策應定義變更類別，包括 _____ 變更。",
+ opts_en:["approved","emergency","standard","minor"],
+ opts:["已核准","緊急","標準","次要"],ans:1,
+ exp_en:"Clause 8.5.1 verbatim: '…define…categories of change including emergency changes.' Emergency changes must be explicitly defined.",
+ exp:"依第 8.5.1 條：變更類別必須包含「緊急變更（emergency changes）」，需明確定義。",src:"§ 8.5.1"},
+{id:"F16",cat:"條文填空",isOfficial:false,
+ q_en:"Clause 8.5.1.3 — Fill in the blank: At planned intervals, requests for change records shall be analysed for _____.",
+ q:"條文 8.5.1.3 — 填空：應在計畫的時間間隔，分析變更請求記錄的 _____。",
+ opts_en:["costs","trends","errors","risks"],
+ opts:["成本","趨勢","錯誤","風險"],ans:1,
+ exp_en:"Clause 8.5.1.3 verbatim: 'At planned intervals, requests for change records shall be analysed for trends.'",
+ exp:"依第 8.5.1.3 條：應分析變更請求記錄的「趨勢（trends）」。",src:"§ 8.5.1.3"},
+{id:"F17",cat:"條文填空",isOfficial:false,
+ q_en:"Clause 8.5.3 — Fill in the blank: Before deployment into the live environment, a _____ of the affected CIs shall be taken.",
+ q:"條文 8.5.3 — 填空：在部署至正式環境之前，應對受影響的 CI 建立 _____。",
+ opts_en:["inventory","baseline","audit","review"],
+ opts:["清單","基準線","稽核","審查"],ans:1,
+ exp_en:"Clause 8.5.3 verbatim: 'Before deployment of each release into the live environment, a baseline of the affected CIs shall be taken.'",
+ exp:"依第 8.5.3 條：每次部署前必須對受影響的 CI 建立「基準線（baseline）」。",src:"§ 8.5.3"},
+{id:"F18",cat:"條文填空",isOfficial:false,
+ q_en:"Clause 8.5.3 — Fill in the blank: Measurements of releases shall include _____ related to the release in the period following deployment.",
+ q:"條文 8.5.3 — 填空：發布的量測應包含部署後期間內與該發布相關的 _____。",
+ opts_en:["changes","incidents","problems","requests"],
+ opts:["變更","事故","問題","請求"],ans:1,
+ exp_en:"Clause 8.5.3 verbatim: 'Measurements shall include incidents related to a release in the period following deployment of a release.'",
+ exp:"依第 8.5.3 條：發布量測應包含部署後的相關「事故（incidents）」。",src:"§ 8.5.3"},
+{id:"F19",cat:"條文填空",isOfficial:false,
+ q_en:"Clause 8.6.1 — Fill in the blank: Incidents shall be prioritized taking into consideration _____ and urgency.",
+ q:"條文 8.6.1 — 填空：事故應考慮 _____ 和緊迫性進行優先排序。",
+ opts_en:["risk","impact","severity","cost"],
+ opts:["風險","影響","嚴重性","成本"],ans:1,
+ exp_en:"Clause 8.6.1 verbatim: 'Incidents shall be prioritized taking into consideration impact and urgency.'",
+ exp:"依第 8.6.1 條：事故優先排序應考慮「影響（impact）」和緊迫性（urgency）。",src:"§ 8.6.1"},
+{id:"F20",cat:"條文填空",isOfficial:false,
+ q_en:"Clause 8.6.1 — Fill in the blank: _____ shall be kept informed of major incidents.",
+ q:"條文 8.6.1 — 填空：應將重大事故告知 _____。",
+ opts_en:["All staff","Top management","The service desk","Internal auditors"],
+ opts:["所有員工","最高管理階層","服務台","內部稽核員"],ans:1,
+ exp_en:"Clause 8.6.1 verbatim: 'Top management shall be kept informed of major incidents.'",
+ exp:"依第 8.6.1 條：「最高管理階層（Top management）」應被告知重大事故。",src:"§ 8.6.1"},
+{id:"F21",cat:"條文填空",isOfficial:false,
+ q_en:"Clause 8.6.3 — Fill in the blank: The organization shall undertake _____ analysis to prevent the occurrence or recurrence of incidents.",
+ q:"條文 8.6.3 — 填空：組織應進行 _____ 分析，防止事故發生或再次發生。",
+ opts_en:["impact","root cause","trend","risk"],
+ opts:["影響","根本原因","趨勢","風險"],ans:1,
+ exp_en:"Clause 8.6.3 verbatim: 'The organization shall undertake root cause analysis and determine potential action to prevent the occurrence or recurrence of incidents.'",
+ exp:"依第 8.6.3 條：組織應進行「根本原因（root cause）」分析。",src:"§ 8.6.3"},
+{id:"F22",cat:"條文填空",isOfficial:false,
+ q_en:"Clause 8.7.1 — Fill in the blank: Unplanned non-availability shall be _____ and necessary actions taken.",
+ q:"條文 8.7.1 — 填空：非計畫的不可用情況應被 _____ 並採取必要行動。",
+ opts_en:["reported","investigated","recorded","escalated"],
+ opts:["報告","調查","記錄","升級"],ans:1,
+ exp_en:"Clause 8.7.1 verbatim: 'Unplanned non-availability shall be investigated, and necessary actions taken.'",
+ exp:"依第 8.7.1 條：非計畫不可用情況應被「調查（investigated）」，注意是調查而非僅記錄。",src:"§ 8.7.1"},
+{id:"F23",cat:"條文填空",isOfficial:false,
+ q_en:"Clause 8.7.2 — Fill in the blank: Service continuity plans shall be re-tested after major changes to the _____.",
+ q:"條文 8.7.2 — 填空：服務持續計畫應在 _____ 發生重大變更後重新測試。",
+ opts_en:["organization structure","service environment","customer requirements","audit findings"],
+ opts:["組織結構","服務環境","客戶要求","稽核發現"],ans:1,
+ exp_en:"Clause 8.7.2 verbatim: 'The service continuity plan(s) shall be re-tested after major changes to the service environment.'",
+ exp:"依第 8.7.2 條：服務持續計畫應在「服務環境（service environment）」發生重大變更後重新測試。",src:"§ 8.7.2"},
+{id:"F24",cat:"條文填空",isOfficial:false,
+ q_en:"Clause 8.7.3 — Fill in the blank: Management with the appropriate _____ shall approve an information security policy.",
+ q:"條文 8.7.3 — 填空：具有適當 _____ 的管理層應批准資訊安全政策。",
+ opts_en:["experience","authority","knowledge","budget"],
+ opts:["經驗","權限","知識","預算"],ans:1,
+ exp_en:"Clause 8.7.3 verbatim: 'Management with the appropriate authority shall approve an information security policy.'",
+ exp:"依第 8.7.3 條：具有適當「權限（authority）」的管理層應批准資訊安全政策。",src:"§ 8.7.3"},
+{id:"F25",cat:"條文填空",isOfficial:false,
+ q_en:"Clause 9.2.1 — Fill in the blank: Internal audits provide information on whether the SMS is effectively _____ and planned.",
+ q:"條文 9.2.1 — 填空：內部稽核提供 SMS 是否有效 _____ 及規劃的資訊。",
+ opts_en:["documented","implemented","reported","reviewed"],
+ opts:["文件化","實施","報告","審查"],ans:1,
+ exp_en:"Clause 9.2.1 verbatim: '…is effectively implemented and planned.' Implemented and planned are the two conformity dimensions beyond requirements.",
+ exp:"依第 9.2.1 條：SMS 是否有效「實施（implemented）」及規劃。",src:"§ 9.2.1"},
+{id:"F26",cat:"條文填空",isOfficial:false,
+ q_en:"Clause 9.2.2 — Fill in the blank: Ensure that the results of the audits are reported to _____.",
+ q:"條文 9.2.2 — 填空：確保稽核結果向 _____ 報告。",
+ opts_en:["top management","the relevant management","the Registered Certification Body","all interested parties"],
+ opts:["最高管理階層","相關管理階層","登記認證機構","所有利害關係人"],ans:1,
+ exp_en:"Clause 9.2.2 d) verbatim: '…ensure that the results of the audits are reported to relevant management.' NOT necessarily top management.",
+ exp:"依第 9.2.2 d) 條：向「相關管理階層（relevant management）」報告，非必然是最高管理階層。",src:"§ 9.2.2 d)"},
+{id:"F27",cat:"條文填空",isOfficial:false,
+ q_en:"Clause 9.3 — Fill in the blank: Top management shall review the SMS to ensure continuing suitability, _____, and effectiveness.",
+ q:"條文 9.3 — 填空：最高管理階層應審查 SMS 以確保持續的適宜性、_____ 和有效性。",
+ opts_en:["relevance","adequacy","accuracy","compliance"],
+ opts:["相關性","充分性","準確性","合規性"],ans:1,
+ exp_en:"Clause 9.3 verbatim: '…continuing suitability, adequacy, and effectiveness.' Three-word formula: suitability + adequacy + effectiveness.",
+ exp:"依第 9.3 條：三詞公式：適宜性（suitability）、「充分性（adequacy）」、有效性（effectiveness）。",src:"§ 9.3"},
+{id:"F28",cat:"條文填空",isOfficial:false,
+ q_en:"Clause 9.4 — Fill in the blank: Service reporting shall include _____.",
+ q:"條文 9.4 — 填空：服務報告應包含 _____。",
+ opts_en:["risk assessments","trends","audit schedules","customer invoices"],
+ opts:["風險評估","趨勢","稽核排程","客戶發票"],ans:1,
+ exp_en:"Clause 9.4 verbatim: 'Service reporting shall include trends.' Trends is an explicit mandatory element of service reports.",
+ exp:"依第 9.4 條：服務報告應包含「趨勢（trends）」，是明確的強制要求。",src:"§ 9.4"},
+{id:"F29",cat:"條文填空",isOfficial:false,
+ q_en:"Clause 10.1.1 — Fill in the blank: When a nonconformity occurs, the organization shall take action to control and correct it and deal with the _____.",
+ q:"條文 10.1.1 — 填空：當不符合事項發生時，組織應控制/糾正它並處理其 _____。",
+ opts_en:["causes","consequences","costs","complaints"],
+ opts:["原因","後果","成本","投訴"],ans:1,
+ exp_en:"Clause 10.1.1 verbatim: '…take action to control and correct it and deal with the consequences.' Both correction and consequence management are required.",
+ exp:"依第 10.1.1 條：應控制/糾正並處理其「後果（consequences）」，兩者皆須處理。",src:"§ 10.1.1"},
+{id:"F30",cat:"條文填空",isOfficial:false,
+ q_en:"Clause 10.2 — Fill in the blank: The organization shall continually improve the suitability, adequacy, and effectiveness of the SMS and the _____.",
+ q:"條文 10.2 — 填空：組織應持續改善 SMS 和 _____ 的適宜性、充分性和有效性。",
+ opts_en:["service management plan","services","internal audit programme","leadership team"],
+ opts:["服務管理計畫","服務","內部稽核方案","領導團隊"],ans:1,
+ exp_en:"Clause 10.2 verbatim: 'The organization shall continually improve the suitability, adequacy and effectiveness of the SMS and the services.' Both SMS and services.",
+ exp:"依第 10.2 條：必須同時改善 SMS 和「服務（services）」兩者。",src:"§ 10.2"},
+];
+
+const ALL = [...OQ, ...QS, ...FILLIN]; // combined pool
+const TOTAL = ALL.length;
+
+// ── State ──────────────────────────────────────────────
+const ST = {};
+let mode = 'all';
+let examIds = null;
+
+const CATS_ORDER = [
+  '術語定義','標準範圍與應用','組織全景與規劃',
+  '領導與支援','服務組合與交付','關係與協議管理','服務設計轉移變更',
+  '事故問題請求管理','服務保證','績效評估與改善','稽核實務',
+  'Apmg認證與稽核架構','條文填空'
+];
+
+// ── Stats ───────────────────────────────────────────────
+function updateStats(){
+  const ans = Object.keys(ST).filter(k=>!k.startsWith('pick_')).length;
+  const cor = Object.values(ST).filter(v=>v==='correct').length;
+  document.getElementById('s-tot').textContent = TOTAL;
+  document.getElementById('s-ans').textContent = ans;
+  document.getElementById('s-cor').textContent = cor;
+  document.getElementById('s-pct').textContent = ans>0?Math.round(cor/ans*100)+'%':'—';
+  document.getElementById('pfill').style.width = Math.round(ans/TOTAL*100)+'%';
+  document.getElementById('ptxt').textContent = ans+' / '+TOTAL;
+}
+
+// ── Sidebar nav ─────────────────────────────────────────
+function buildNav(){
+  const nav = document.getElementById('snav');
+  let html = '<div class="ng">題目集合</div>';
+  html += `<div class="ni" id="nav-official" onclick="setMode('official')">
+    <div class="nd" style="background:var(--gold)"></div><span>★ APMG 官方樣本</span><span class="nc">40</span></div>`;
+  html += `<div class="ni" id="nav-mock" onclick="setMode('mock')">
+    <div class="nd"></div><span>Mock</span><span class="nc">200</span></div>`;
+  html += '<div class="ng">題目類別</div>';
+  CATS_ORDER.forEach(cat=>{
+    const n = ALL.filter(q=>q.cat===cat).length;
+    if(!n) return;
+    html += `<div class="ni" id="nav-${cat}" onclick="filterCat('${cat}')">
+      <div class="nd"></div><span>${cat}</span><span class="nc">${n}</span></div>`;
+  });
+  html += '<div class="ng">快速操作</div>';
+  html += `<div class="ni" onclick="filterSt('unanswered')"><div class="nd"></div>未作答題目</div>`;
+  html += `<div class="ni" onclick="filterSt('wrong')"><div class="nd"></div>錯誤題目</div>`;
+  nav.innerHTML = html;
+}
+
+function filterCat(cat){
+  document.getElementById('fcat').value = cat;
+  document.getElementById('fst').value = '';
+  mode='all';
+  syncTabUI();
+  render();
+}
+
+function filterSt(st){
+  document.getElementById('fst').value = st;
+  document.getElementById('fcat').value = '';
+  mode='all';
+  syncTabUI();
+  render();
+}
+
+function syncTabUI(){
+  ['all','official','mock','exam'].forEach(m=>{
+    const el=document.getElementById('tab-'+m);
+    if(el){ el.className='tab'; }
+  });
+  const active = document.getElementById('tab-'+mode);
+  if(active){
+    active.className = 'tab '+(mode==='official'?'act-gold':'act');
+  }
+}
+
+function setMode(m){
+  mode=m;
+  syncTabUI();
+  document.getElementById('fcat').value='';
+  document.getElementById('fst').value='';
+  if(m==='exam'){
+    const pool = [...ALL].sort(()=>Math.random()-.5);
+    examIds = pool.slice(0,40).map(q=>q.id);
+  }
+  render();
+}
+
+function examMode(){ setMode('exam'); }
+
+function getFiltered(){
+  let qs;
+  const cat = document.getElementById('fcat').value;
+  const st  = document.getElementById('fst').value;
+  if(mode==='official') qs = OQ;
+  else if(mode==='mock') qs = QS;
+  else if(mode==='exam') qs = ALL.filter(q=>examIds?.includes(q.id));
+  else qs = [...ALL];
+
+  if(cat==='__official__') qs = qs.filter(q=>q.isOfficial);
+  else if(cat) qs = qs.filter(q=>q.cat===cat);
+  if(st==='unanswered') qs = qs.filter(q=>!ST[q.id]);
+  else if(st==='correct') qs = qs.filter(q=>ST[q.id]==='correct');
+  else if(st==='wrong') qs = qs.filter(q=>ST[q.id]==='wrong');
+  return qs;
+}
+
+// ── Render ─────────────────────────────────────────────
+function render(){
+  const qs = getFiltered();
+  const wrap = document.getElementById('qwrap');
+  if(!qs.length){ wrap.innerHTML='<div class="empty">沒有符合條件的題目</div>'; return; }
+
+  const byCat = {};
+  qs.forEach(q=>{ (byCat[q.cat]||(byCat[q.cat]=[])).push(q); });
+  let html = '';
+
+  CATS_ORDER.forEach(cat=>{
+    const arr = byCat[cat];
+    if(!arr||!arr.length) return;
+    const isOff = cat==='Apmg認證與稽核架構';
+    html += `<div class="sh"><span class="sn">${cat}</span>`;
+    if(arr.some(q=>q.isOfficial)) html+=`<span class="official-badge">含官方樣本</span>`;
+    html += `<span class="scount">${arr.length} 題</span></div>`;
+    arr.forEach(q=>{ html += renderQ(q); });
+  });
+
+  wrap.innerHTML = html;
+}
+
+function renderQ(q){
+  const s = ST[q.id];
+  const cc = s==='correct'?'cor': s==='wrong'?'wrg': '';
+  const isOff = q.isOfficial;
+  const keys=['A','B','C','D'];
+
+  const optsHtml = q.opts.map((o,i)=>{
+    let cls='ol';
+    if(s){
+      if(i===q.ans) cls+=' cor';
+      else if(s==='wrong' && ST['pick_'+q.id]===i) cls+=' wrg';
+    }
+    const en_txt = q.opts_en ? `<div class="opt-en">${q.opts_en[i].replace(/^[a-d]\)\s*/i,'')}</div>` : '';
+    return `<label class="${cls}" id="opt_${q.id}_${i}" onclick="pick('${q.id}',${i})">
+      <input type="radio" name="q${q.id}" value="${i}" ${s?'disabled':''}>
+      <span class="ok">${keys[i]}</span>
+      <div class="opt-content">
+        ${en_txt}
+        <div class="opt-zh">${o.replace(/^[A-D]\.\s*/,'')}</div>
+      </div>
+    </label>`;
+  }).join('');
+
+  const q_en_block = q.q_en ? `<div class="qtext-en">${q.q_en}</div>` : '';
+  const exp_en_block = q.exp_en ? `<div class="etxt-en">${q.exp_en}</div>` : '';
+  const badge = isOff ? `<span class="offpill">Official</span>` : `<span class="cpill c${q.cat}">${q.cat}</span>`;
+
+  return `<div class="qc ${cc} ${isOff?'official':''}" id="qc_${q.id}">
+    <div class="qtop">
+      <span class="qnum ${isOff?'off':''}">${q.id}</span>
+      <div style="flex:1">
+        ${q_en_block}
+        <div class="qtext-zh">${q.q}</div>
+      </div>
+    </div>
+    <div class="opts">${optsHtml}</div>
+    <div class="qfoot">
+      ${badge}
+      <button class="bsm show" id="sh_${q.id}" onclick="showAns('${q.id}')" ${s?'style="display:none"':''}>顯示解答</button>
+      <span class="rb ${s==='correct'?'c':s==='wrong'?'w':''}" id="rb_${q.id}">${s==='correct'?'✓ 答對':s==='wrong'?'✗ 答錯':''}</span>
+    </div>
+    <div class="exp ${s?'show':''}" id="exp_${q.id}">
+      <div class="eans">Correct: ${keys[q.ans]} | Explanation</div>
+      ${exp_en_block}
+      <div class="etxt-zh">${q.exp}</div>
+      <div class="esrc">出處：${q.src}</div>
+    </div>
+  </div>`;
+}
+
+function pick(qid, optIdx){
+  if(ST[qid]) return;
+  const q = ALL.find(x=>x.id==qid);
+  const isCorrect = optIdx===q.ans;
+  ST[qid]=isCorrect?'correct':'wrong';
+  ST['pick_'+qid]=optIdx;
+
+  const card=document.getElementById('qc_'+qid);
+  card.className=card.className.replace(/\bcor\b|\bwrg\b/g,'').trim()+' '+(isCorrect?'cor':'wrg');
+
+  q.opts.forEach((_,i)=>{
+    const el=document.getElementById(`opt_${qid}_${i}`);
+    if(!el)return;
+    el.querySelector('input').disabled=true;
+    el.className='ol'+(i===q.ans?' cor': (!isCorrect&&i===optIdx?' wrg':''));
+    const ok=el.querySelector('.ok');
+    if(i===q.ans){ok.style.cssText='background:var(--green);border-color:var(--green);color:#0c0e13'}
+    else if(!isCorrect&&i===optIdx){ok.style.cssText='background:var(--red);border-color:var(--red);color:#fff'}
+    const texts=el.querySelectorAll('.opt-zh,.opt-en');
+    texts.forEach(t=>{if(i===q.ans||(!isCorrect&&i===optIdx))t.style.color='var(--text)'});
+  });
+
+  document.getElementById('exp_'+qid).classList.add('show');
+  document.getElementById('sh_'+qid).style.display='none';
+  const rb=document.getElementById('rb_'+qid);
+  rb.textContent=isCorrect?'✓ Correct':'✗ Incorrect';
+  rb.className='rb '+(isCorrect?'c':'w');
+  updateStats();
+
+  if(mode==='exam'&&examIds&&examIds.every(id=>ST[id])) showScore();
+}
+
+function showAns(qid){
+  const q=ALL.find(x=>x.id==qid);
+  q.opts.forEach((_,i)=>{
+    const el=document.getElementById(`opt_${qid}_${i}`);
+    if(!el)return;
+    el.querySelector('input').disabled=true;
+    if(i===q.ans) el.classList.add('sc');
+  });
+  document.getElementById('exp_'+qid).classList.add('show');
+  document.getElementById('sh_'+qid).style.display='none';
+}
+
+function showScore(){
+  if(!examIds)return;
+  const total=examIds.length;
+  const cor=examIds.filter(id=>ST[id]==='correct').length;
+  const pct=Math.round(cor/total*100);
+  const pass=pct>=65;
+  document.getElementById('mscore').textContent=pct+'%';
+  document.getElementById('mscore').className='mscore '+(pass?'p':'f');
+  document.getElementById('mverdict').textContent=pass?'✓ 通過':'✗ 未通過';
+  document.getElementById('mdetail').textContent=`${cor} / ${total} correct · Pass mark 65% (26/40)`;
+  document.getElementById('smodal').classList.add('show');
+}
+
+function closeModal(){ document.getElementById('smodal').classList.remove('show'); }
+
+function doReset(){
+  if(!confirm('Reset all answers? This cannot be undone.'))return;
+  Object.keys(ST).forEach(k=>delete ST[k]);
+  mode='all'; examIds=null;
+  document.getElementById('fcat').value='';
+  document.getElementById('fst').value='';
+  syncTabUI();
+  document.getElementById('tab-all').className='tab act';
+  updateStats(); render();
+}
+
+// ── Init ──────────────────────────────────────────────
+buildNav(); render(); updateStats();
+window.addEventListener('scroll',()=>{ document.getElementById('stop').classList.toggle('vis',window.scrollY>400); });
+</script>
+</body>
+</html>
